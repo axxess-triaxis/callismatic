@@ -22,8 +22,6 @@ jobs:
     env:
       # Callismatic is not installed: tests import it straight from src/.
       PYTHONPATH: src
-      # Tests write digests, blocklists and reminders here; keep them out of the checkout.
-      CALLISMATIC_DATA_DIR: ${{ runner.temp }}/callismatic-data
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -37,3 +35,7 @@ jobs:
           pip install --require-hashes --only-binary :all: -r requirements-dev.txt
       - name: Tests
         run: python -m pytest -q
+        env:
+          # Tests write digests, blocklists and reminders here; keep them out of the checkout.
+          # (runner.* is only available at step level, not in job-level env.)
+          CALLISMATIC_DATA_DIR: ${{ runner.temp }}/callismatic-data
