@@ -930,11 +930,9 @@ USD 0.50 a month, and Amazon Bedrock tokens are billed per use.
 <!-- readme-activity:start (generated; edits here are overwritten) -->
 ## Recent changes
 
-<sub>Generated 2026-11-29 from this repository's history, last 14 days. Documentation, dependency and housekeeping changes are left out.</sub>
+<sub>Generated 2026-12-06 from this repository's history, last 14 days. Documentation, dependency and housekeeping changes are left out.</sub>
 
 | Date | Change |
 |---|---|
 | 2026-11-25 | [Weekly README refresh](https://github.com/axxess-triaxis/callismatic/pull/22) |
-| 2026-11-20 | [feat(outbound): customer calls from the organization's own caller ID](https://github.com/axxess-triaxis/callismatic/pull/21) |
-| 2026-11-20 | [fix(triage): a buyer is always labelled lead](https://github.com/axxess-triaxis/callismatic/pull/18) |
 <!-- readme-activity:end -->
