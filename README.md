@@ -886,7 +886,7 @@ digest, blocklist or corrections stores, so no store holds one organization's ca
 
 STILL is Triaxis Ventures' cross-product event bus (EventBridge `still`, ap-southeast-2). After
 every triage, `triage.py` publishes a `triaxis.callismatic` / `lead.triaged.v1` event
-(`still_emit.py`, vendored from the STILL repo). STILL turns leads and important items that need
+(through `still_client.emit`, from the `still-client` package STILL publishes). STILL turns leads and important items that need
 a decision into AXXESS tasks. Publishing is off unless `STILL_EVENT_BUS_ARN` is set, and like CRM
 sync it never blocks triage. The event id is derived from the item (`sms:<id>`,
 `whatsapp:<id>`, or the voicemail file name), so re-triaging the same item never makes a second
