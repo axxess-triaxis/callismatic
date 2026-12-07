@@ -420,7 +420,7 @@ ASGI-to-Lambda adapter.
 Google, Todoist, WhatsApp) mocked at the boundary so the suite (95 tests) runs with no live
 credentials.
 
-**Language/runtime** — Python 3.11+, `asyncio` for the concurrent triage path,
+**Language/runtime** — Python 3.12+, `asyncio` for the concurrent triage path,
 `python-dotenv` for local `.env` loading.
 
 ## How the stack fits together
