@@ -28,7 +28,8 @@ SLOT = (datetime(2026, 11, 17, 5, 30, tzinfo=timezone.utc), datetime(2026, 11, 1
 
 @pytest.fixture(autouse=True)
 def _clean_env(monkeypatch):
-    for name in ("OUTBOUND_AGENT_CALLS_ENABLED", "OUTBOUND_FAKE_PROVIDER", "CALLISMATIC_STAGE", "AWS_LAMBDA_FUNCTION_NAME", "READ_API_KEY"):
+    for name in ("OUTBOUND_AGENT_CALLS_ENABLED", "OUTBOUND_FAKE_PROVIDER", "CALLISMATIC_STAGE", "AXXESS_SUITE_STAGE",
+                 "AWS_LAMBDA_FUNCTION_NAME", "READ_API_KEY"):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setenv("ADMIN_API_KEY", "test-admin-key")
 
@@ -68,7 +69,7 @@ def test_refuses_india_with_no_lead_call_provider_and_never_falls_back_to_calle(
 def test_accepts_and_dispatches_on_staging_with_the_fake_provider(monkeypatch):
     monkeypatch.setenv("OUTBOUND_AGENT_CALLS_ENABLED", "true")
     monkeypatch.setenv("OUTBOUND_FAKE_PROVIDER", "true")
-    monkeypatch.setenv("CALLISMATIC_STAGE", "staging")
+    monkeypatch.setenv("AXXESS_SUITE_STAGE", "staging")
     dispatched = MagicMock()
     monkeypatch.setattr(web, "dispatch_outbound_job", dispatched)
     response = _post()
@@ -88,7 +89,17 @@ def test_the_fake_provider_never_runs_outside_staging(monkeypatch):
     monkeypatch.setenv("OUTBOUND_FAKE_PROVIDER", "true")
     with pytest.raises(ProviderUnavailable):
         provider_for(PHONE)
-    monkeypatch.setenv("CALLISMATIC_STAGE", "production")
+    monkeypatch.setenv("AXXESS_SUITE_STAGE", "production")
+    with pytest.raises(ProviderUnavailable):
+        provider_for(PHONE)
+
+
+def test_the_old_stage_variable_still_turns_on_the_fake_provider(monkeypatch):
+    # The staging stack's generated secret still carries CALLISMATIC_STAGE=staging.
+    monkeypatch.setenv("OUTBOUND_FAKE_PROVIDER", "true")
+    monkeypatch.setenv("CALLISMATIC_STAGE", "staging")
+    assert provider_for(PHONE) is not None
+    monkeypatch.setenv("AXXESS_SUITE_STAGE", "production")  # the suite's switch wins
     with pytest.raises(ProviderUnavailable):
         provider_for(PHONE)
 
@@ -299,7 +310,7 @@ def test_the_endpoint_refuses_a_customer_call_without_its_caller_id(monkeypatch,
 
 def test_the_endpoint_accepts_a_complete_customer_call_on_staging(monkeypatch, triaxis_org):
     for name, value in {"OUTBOUND_AGENT_CALLS_ENABLED": "true", "OUTBOUND_FAKE_PROVIDER": "true",
-                        "CALLISMATIC_STAGE": "staging"}.items():
+                        "AXXESS_SUITE_STAGE": "staging"}.items():
         monkeypatch.setenv(name, value)
     dispatched = MagicMock()
     monkeypatch.setattr(web, "dispatch_outbound_job", dispatched)
