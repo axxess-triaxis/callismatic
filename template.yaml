@@ -77,6 +77,9 @@ Resources:
           BEDROCK_REGION: !Ref AWS::Region
           BEDROCK_MODEL_ID: !Sub us.${BedrockFoundationModelId}
           STILL_EVENT_BUS_ARN: !Ref StillEventBusArn
+          # The suite's stage switch (plan step 16). With it set to staging, the function refuses
+          # to start if STILL_EVENT_BUS_ARN is the production bus.
+          AXXESS_SUITE_STAGE: staging
           TRIAXIS_ORGANIZATION_ID: !Ref TriaxisOrganizationId
           TRIAXIS_CALLER_IDS: !Ref TriaxisCallerIds
           # Staging only: outbound jobs run against the scripted fake provider; no call is placed.
@@ -91,6 +94,11 @@ Resources:
             - Effect: Allow
               Action: events:PutEvents
               Resource: !Ref StillEventBusArn
+            # Staging never publishes to the production STILL bus, whatever the parameter or the
+            # environment says: an explicit deny wins over any allow.
+            - Effect: Deny
+              Action: events:PutEvents
+              Resource: !Sub arn:${AWS::Partition}:events:*:${AWS::AccountId}:event-bus/still
             - Effect: Allow
               Action: lambda:InvokeFunction
               Resource: !Sub arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:${AWS::StackName}-AppFunction-*

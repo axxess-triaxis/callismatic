@@ -26,6 +26,14 @@ def test_bus_parameter_only_accepts_the_staging_bus():
     assert not re.match(pattern, "arn:aws:events:ap-southeast-2:227214487086:event-bus/still")
 
 
+def test_the_function_is_denied_the_production_bus_and_runs_as_staging():
+    policies = _code_lines().split("Policies:")[1].split("AppLogGroup:")[0]
+    deny = policies.split("- Effect: Deny")[1].split("- Effect:")[0]
+    assert "Action: events:PutEvents" in deny
+    assert deny.strip().endswith(":event-bus/still")
+    assert "AXXESS_SUITE_STAGE: staging" in _code_lines()
+
+
 def test_image_parameter_only_accepts_a_staging_tag():
     assert 'AllowedPattern: "^.+:staging$"' in TEMPLATE
     assert "callismatic:staging" in TEMPLATE

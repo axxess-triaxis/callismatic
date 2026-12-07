@@ -13,7 +13,7 @@ provider registered in OUTBOUND_PROVIDERS_BY_COUNTRY_CODE. It is empty until a D
 route (or a TDRA-registered UAE route) is contracted, so every job is refused as provider_unavailable.
 
 Off unless OUTBOUND_AGENT_CALLS_ENABLED=true. The fake provider runs only on staging
-(CALLISMATIC_STAGE=staging and OUTBOUND_FAKE_PROVIDER=true), never in production.
+(stage staging, see callismatic.stage, and OUTBOUND_FAKE_PROVIDER=true), never in production.
 
 The event never carries the transcript or the phone number; the transcript stays here.
 
@@ -36,6 +36,8 @@ import phonenumbers
 from pydantic import BaseModel, Field
 
 from still_client import emit
+
+from callismatic.stage import is_staging
 
 JsonObject = dict[str, Any]
 # provider(task, phone_number) for Triaxis calls; provider(task, phone_number, caller_id=...) for customer calls.
@@ -120,7 +122,7 @@ def outbound_enabled() -> bool:
 
 
 def _fake_allowed() -> bool:
-    return os.environ.get(FAKE_ENV, "").strip().lower() == "true" and os.environ.get("CALLISMATIC_STAGE") == "staging"
+    return os.environ.get(FAKE_ENV, "").strip().lower() == "true" and is_staging()
 
 
 def fake_provider(task: str, phone_number: str, caller_id: str | None = None) -> JsonObject:
