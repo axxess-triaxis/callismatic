@@ -209,6 +209,10 @@ attrs==26.1.0 \
     #   calle-ai
     #   jsonschema
     #   referencing
+aws-bedrock-token-generator==1.1.0 \
+    --hash=sha256:95ccb07f63a91ac486561f6df05cc4e04784c8ff5086dc687ed9c5fd3ab1b5ba \
+    --hash=sha256:bd12854f7c7e52dde5d980d369379f12d0cc5f0855099d87f38688b0f9de5cd4
+    # via strands-agents
 aws-requests-auth==0.4.3 \
     --hash=sha256:33593372018b960a31dbbe236f89421678b885c35f0b6a7abfae35bb77e069b2 \
     --hash=sha256:646bc37d62140ea1c709d20148f5d43197e6bd2d63909eb36fa4bb2345759977
@@ -263,6 +267,9 @@ awscrt==0.38.0 \
     --hash=sha256:f714b850a57d24794b66fe82889ae01b3a4385cd273b33669ee15175a8a07287 \
     --hash=sha256:fa7b3bae4518c199ca35a442784237fce562121aa83f838fe23994ffddccb17b
     # via botocore
+axxess-suite @ https://github.com/axxess-triaxis/axxess-suite/releases/download/v0.6.0/axxess_suite-0.6.0-py3-none-any.whl \
+    --hash=sha256:d82af4070f098b06e1a34ad2685af4968b55ae2ca7064bc21d0cd6a7975e16ba
+    # via callismatic (pyproject.toml)
 beautifulsoup4==4.15.0 \
     --hash=sha256:288e3ca7d54b06f2ac191970bc275c1939cb46d450b255bf6718b04aa37ab4f7 \
     --hash=sha256:d6f88de62e1d4e38ecb1077eb9724cd0eff29d2a08ca16a401e9b9e93f117cf9
@@ -272,11 +279,13 @@ boto3==1.44.13 \
     --hash=sha256:c3080e768d338da01228bdb937708a856a1f01d1a31d2ceaf5286a8f647e0624
     # via
     #   callismatic (pyproject.toml)
+    #   axxess-suite
     #   strands-agents
 botocore==1.44.13 \
     --hash=sha256:9d7944b8c7f66c775756ae2ec26a4b903fa5c6f0aad1b58bf0d89e0a85913425 \
     --hash=sha256:9e5684e0cccc012ac2eb6db0bbf89617af3f369251aa89b02193789007c043d3
     # via
+    #   aws-bedrock-token-generator
     #   boto3
     #   s3transfer
     #   strands-agents
@@ -973,6 +982,7 @@ jsonschema==4.26.0 \
     # via
     #   -r requirements-dev.in
     #   mcp
+    #   still-client
     #   strands-agents
 jsonschema-specifications==2025.9.1 \
     --hash=sha256:98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe \
@@ -1162,7 +1172,9 @@ multidict==7.2.1 \
 openai==3.60.0 \
     --hash=sha256:077657587f7d2d55b943a135c3e183f87cf7dc66644caa3c0bbc2bde1fe65de9 \
     --hash=sha256:476e79f256a4ce74848b7abae9f074352a69dca6e7e8987d565ee883a3b7e496
-    # via callismatic (pyproject.toml)
+    # via
+    #   callismatic (pyproject.toml)
+    #   strands-agents
 opentelemetry-api==1.45.2 \
     --hash=sha256:2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34 \
     --hash=sha256:d7b0008e21e5fd61cbe7a7f34ca3b6905a78ab677d9bc395e299359c75cda6b4
@@ -1744,6 +1756,10 @@ requests==2.34.2 \
     #   google-api-core
     #   strands-agents-tools
     #   twilio
+rfc3339-validator==0.1.4 \
+    --hash=sha256:138a2abdf93304ad60530167e51d2dfb9549521a836871b88d7f4695d0022f6b \
+    --hash=sha256:24f6ec1eda14ef823da9e36ec7113124b39c04d50a4d3d3a3c2859577e7791fa
+    # via still-client
 rich==15.0.0 \
     --hash=sha256:33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb \
     --hash=sha256:edd07a4824c6b40189fb7ac9bc4c52536e9780fbbfbddf6f1e2502c31b068c36
@@ -1887,7 +1903,9 @@ s3transfer==0.19.3 \
 six==1.17.0 \
     --hash=sha256:4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274 \
     --hash=sha256:ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81
-    # via python-dateutil
+    # via
+    #   python-dateutil
+    #   rfc3339-validator
 slack-bolt==1.30.0 \
     --hash=sha256:81f5bc46e79516d23d5e2a31dded6304dd1b8b6b72c0083f2f31d5d801e262c4 \
     --hash=sha256:af38258d41f801ad9c74503090e0f39accd66c49f667f7e55c97fcdb0e51b886
@@ -1915,11 +1933,15 @@ starlette==1.10.0 \
     #   fastapi
     #   mcp
     #   sse-starlette
+still-client @ https://github.com/axxess-triaxis/STILL/releases/download/still-client-v1.0.0/still_client-1.0.0-py3-none-any.whl \
+    --hash=sha256:b3ea016a7fe564e3ecf3bc43a4e1eefac1716f676dcd6171e79d55291ecb4c17
+    # via callismatic (pyproject.toml)
 strands-agents==1.68.0 \
     --hash=sha256:1c755ab2ed2fcb0aa3b3624b9c20be3883e414ad952b4bcab8ecb3fd8dcd4be6 \
     --hash=sha256:fe0650d7a3b28ab88fbce8dc93af57ec293a47dbf30db8929159a2d0b22fc09a
     # via
     #   callismatic (pyproject.toml)
+    #   axxess-suite
     #   strands-agents-tools
 strands-agents-tools==0.9.0 \
     --hash=sha256:101e7144eedead1e5b649aa291d6b55c4d7d761e42cda304e765cfcd9fee00bd \

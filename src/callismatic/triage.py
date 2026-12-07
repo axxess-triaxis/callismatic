@@ -305,7 +305,7 @@ def _publish_to_still(source_name: str, caller_number: str, triage: CallTriage) 
     key=source_name means re-triaging the same item yields the same event id, which STILL
     deduplicates."""
     try:
-        from callismatic.still_emit import emit
+        from still_client import emit
 
         emit("triaxis.callismatic", "lead.triaged.v1", still_event_data(source_name, caller_number, triage),
              key=source_name)

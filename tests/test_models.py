@@ -10,7 +10,9 @@ from callismatic import models
 def no_groq_by_default(monkeypatch):
     # The pre-Groq tests below describe behaviour without a Groq key; a real key in the
     # developer's shell must not change what they test.
-    for name in ("GROQ_API_KEY", "GROQ_MODEL_ID", "GROQ_FALLBACK_MODEL_ID", "CALLISMATIC_PAID_FALLBACK"):
+    for name in ("GROQ_API_KEY", "GROQ_MODEL_ID", "GROQ_FALLBACK_MODEL_ID", "CALLISMATIC_PAID_FALLBACK",
+                 "AXXESS_SUITE_PAID_MODELS", "AXXESS_AI_PAID_PROVIDERS", "BEDROCK_REGION", "BEDROCK_MODEL_ID",
+                 "OMNIDAMUS_BEDROCK_MODEL_ID"):
         monkeypatch.delenv(name, raising=False)
 
 

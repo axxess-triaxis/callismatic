@@ -35,7 +35,7 @@ from zoneinfo import ZoneInfo
 import phonenumbers
 from pydantic import BaseModel, Field
 
-from callismatic.still_emit import emit
+from still_client import emit
 
 JsonObject = dict[str, Any]
 # provider(task, phone_number) for Triaxis calls; provider(task, phone_number, caller_id=...) for customer calls.

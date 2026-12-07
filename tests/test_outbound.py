@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, timezone
 from unittest.mock import MagicMock
 
 import pytest
+import still_client
 from fastapi.testclient import TestClient
 
 from callismatic import outbound, web
@@ -170,6 +171,41 @@ def test_no_provider_reports_provider_unavailable():
     data = run_outbound_job(_request(), slots_fn=lambda c: [], emit_fn=lambda *a, **k: emitted.append(a))
     assert (data["status"], data["failure_reason"]) == ("failed", "provider_unavailable")
     assert emitted
+
+
+# --- the call.completed.v1 contract (plan step 15) ----------------------------------------------
+
+
+def _broken(task, phone):
+    raise RuntimeError("boom")
+
+
+@pytest.mark.parametrize("run", [
+    pytest.param(lambda: _run(CallReport(outcome="interested", summary="Wants a demo.", action_items=["Send deck"],
+                                         accepted_slot_start="2026-11-17T05:30:00Z")), id="interested-with-slot"),
+    pytest.param(lambda: _run(CallReport(outcome="interested", summary="Asked not to be called.",
+                                         accepted_slot_start="2026-11-17T05:30:00Z",
+                                         follow_up_at="2026-11-20T05:30:00Z", opted_out=True)), id="opted-out"),
+    pytest.param(lambda: _run(CallReport(outcome="call_back", summary="Busy.", follow_up_at="2026-11-20T05:30:00Z")),
+                 id="call-back"),
+    pytest.param(lambda: _run(turns=False), id="no-answer"),
+    pytest.param(lambda: _run(provider=_broken), id="provider-error"),
+])
+def test_every_call_completed_event_matches_the_still_schema(run):
+    # Validated against the schema in the installed still-client, so a schema change in STILL
+    # fails here before a producer ships data STILL rejects.
+    _, emitted, _ = run()
+    assert len(emitted) == 1
+    source, event_type, data, kw = emitted[0]
+    still_client.build(source, event_type, data, key=kw["key"])
+
+
+def test_a_job_with_no_provider_reports_a_valid_event():
+    emitted = []
+    run_outbound_job(_request(), slots_fn=lambda c: [],
+                     emit_fn=lambda source, event_type, data, **kw: emitted.append((source, event_type, data, kw)))
+    source, event_type, data, kw = emitted[0]
+    still_client.build(source, event_type, data, key=kw["key"])
 
 
 # --- dispatch -----------------------------------------------------------------------------------
