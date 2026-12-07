@@ -1,10 +1,12 @@
 """Picks the model provider(s) Strands should run on.
 
 The chain now lives in the suite kit, axxess_suite.models (plan step 15), lifted from this file
-unchanged: Groq's free chain first when GROQ_API_KEY is set, Bedrock as the default and the
-always-on safety net, Nebius Token Factory opt-in through NEBIUS_API_KEY. Callismatic runs Bedrock
-in us-west-2, which BEDROCK_REGION still overrides. The paid fallback reads
-AXXESS_SUITE_PAID_MODELS; CALLISMATIC_PAID_FALLBACK=1 still works as an alias.
+unchanged:
+- With GROQ_API_KEY: Groq's free chain only (gpt-oss-120b, then gpt-oss-20b). Nebius (if
+  NEBIUS_API_KEY is set) and Bedrock join after Groq only with the paid opt-in,
+  AXXESS_SUITE_PAID_MODELS (CALLISMATIC_PAID_FALLBACK=1 still works as an alias).
+- Without it: Bedrock, or Nebius first with Bedrock as the safety net when NEBIUS_API_KEY is set.
+Callismatic runs Bedrock in us-west-2, which BEDROCK_REGION still overrides.
 
 Why the numbers are what they are (Groq max_tokens 2000 against its 8,000 tokens a minute free
 limit; Nebius 8000 because Nemotron 3 Nano spends tokens on reasoning inside a tool loop, and

@@ -3,7 +3,7 @@ name = "callismatic"
 version = "0.2.0"
 description = "An autonomous call-triage agent that only interrupts you when a real decision is needed -- and quietly auto-handles or blocks the rest."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = { text = "MIT" }
 dependencies = [
     "strands-agents>=1.0.0",
