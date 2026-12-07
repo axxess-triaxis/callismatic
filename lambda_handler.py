@@ -12,13 +12,14 @@ On staging, the function then refuses to start if its STILL bus is production's
 
 The Google service account key can't be a local file path in Lambda's read-only
 filesystem outside /tmp, so its JSON content (GOOGLE_SERVICE_ACCOUNT_JSON in the
-secret) is written to /tmp/service-account.json at cold start, and
-GOOGLE_SERVICE_ACCOUNT_FILE is pointed at that path.
+secret) is written at cold start into a private temporary directory (mode 0700,
+from tempfile.mkdtemp) under /tmp, and GOOGLE_SERVICE_ACCOUNT_FILE is pointed at it.
 """
 
 from __future__ import annotations
 
 import os
+import tempfile
 
 from axxess_suite.secrets import load_json_secret_into_env
 from mangum import Mangum
@@ -34,9 +35,15 @@ def _bootstrap_secrets() -> None:
     os.environ.setdefault("CALLISMATIC_DATA_DIR", "/tmp/callismatic-data")
 
     # No ARN is a local/dev run: .env / already-set env vars are used instead.
+    secret_arn = os.environ.get("CALLISMATIC_SECRET_ARN", "").strip()
+    if not secret_arn:
+        return
+    # The key file goes in a directory only this process's user can read (mkdtemp is 0700),
+    # never at a fixed, guessable path in the shared temp directory.
+    key_file = os.path.join(tempfile.mkdtemp(prefix="callismatic-"), "service-account.json")
     load_json_secret_into_env(
-        os.environ.get("CALLISMATIC_SECRET_ARN"),
-        file_keys={"GOOGLE_SERVICE_ACCOUNT_JSON": ("GOOGLE_SERVICE_ACCOUNT_FILE", "/tmp/service-account.json")},
+        secret_arn,
+        file_keys={"GOOGLE_SERVICE_ACCOUNT_JSON": ("GOOGLE_SERVICE_ACCOUNT_FILE", key_file)},
     )
 
 
