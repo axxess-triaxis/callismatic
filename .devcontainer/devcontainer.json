@@ -1,0 +1,26 @@
+{
+  // Codespaces / dev container for Callismatic.
+  // Mirrors CI (.github/workflows/ci.yml): Python 3.12, hash-checked requirements-dev.txt, src/ on PYTHONPATH.
+  "name": "callismatic",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "features": {
+    // Bedrock calls go through boto3; `aws login` needs the AWS CLI.
+    "ghcr.io/devcontainers/features/aws-cli:1": {}
+  },
+  "remoteEnv": {
+    "PYTHONPATH": "${containerWorkspaceFolder}/src",
+    // Digests, blocklists and reminders go here, outside the checkout (same reason as CI).
+    "CALLISMATIC_DATA_DIR": "/home/vscode/.local/share/callismatic",
+    // Same pattern as lambda_handler.py: the key's JSON comes from the GOOGLE_SERVICE_ACCOUNT_JSON
+    // Codespaces secret and is written to this file on start. This overrides any
+    // GOOGLE_SERVICE_ACCOUNT_FILE secret, which would hold a path from a local machine.
+    "GOOGLE_SERVICE_ACCOUNT_FILE": "/home/vscode/.config/callismatic/google-service-account.json"
+  },
+  "postCreateCommand": "pip install --require-hashes --only-binary :all: -r requirements-dev.txt",
+  "postStartCommand": "bash -c 'if [ -n \"$GOOGLE_SERVICE_ACCOUNT_JSON\" ]; then mkdir -p ~/.config/callismatic ~/.local/share/callismatic && (umask 077 && printf \"%s\" \"$GOOGLE_SERVICE_ACCOUNT_JSON\" > ~/.config/callismatic/google-service-account.json); fi'",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"]
+    }
+  }
+}
