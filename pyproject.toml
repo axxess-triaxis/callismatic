@@ -3,7 +3,7 @@ name = "callismatic"
 version = "0.2.0"
 description = "An autonomous call-triage agent that only interrupts you when a real decision is needed -- and quietly auto-handles or blocks the rest."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = { text = "MIT" }
 dependencies = [
     "strands-agents>=1.0.0",
@@ -19,6 +19,10 @@ dependencies = [
     "httpx>=0.27.0",
     "mcp>=2.1.1",
     "openai>=1.0.0",
+    # The suite's contract and kit (plan step 15), pinned to their GitHub Release wheels: pip cannot
+    # hash a git install, and the Lambda base image has no git. requirements-dev.txt holds the hashes.
+    "still-client @ https://github.com/axxess-triaxis/STILL/releases/download/still-client-v1.0.0/still_client-1.0.0-py3-none-any.whl",
+    "axxess-suite[models] @ https://github.com/axxess-triaxis/axxess-suite/releases/download/v0.6.0/axxess_suite-0.6.0-py3-none-any.whl",
 ]
 
 [project.optional-dependencies]

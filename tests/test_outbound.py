@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, timezone
 from unittest.mock import MagicMock
 
 import pytest
+import still_client
 from fastapi.testclient import TestClient
 
 from callismatic import outbound, web
@@ -27,7 +28,8 @@ SLOT = (datetime(2026, 11, 17, 5, 30, tzinfo=timezone.utc), datetime(2026, 11, 1
 
 @pytest.fixture(autouse=True)
 def _clean_env(monkeypatch):
-    for name in ("OUTBOUND_AGENT_CALLS_ENABLED", "OUTBOUND_FAKE_PROVIDER", "CALLISMATIC_STAGE", "AWS_LAMBDA_FUNCTION_NAME", "READ_API_KEY"):
+    for name in ("OUTBOUND_AGENT_CALLS_ENABLED", "OUTBOUND_FAKE_PROVIDER", "CALLISMATIC_STAGE", "AXXESS_SUITE_STAGE",
+                 "AWS_LAMBDA_FUNCTION_NAME", "READ_API_KEY"):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setenv("ADMIN_API_KEY", "test-admin-key")
 
@@ -67,7 +69,7 @@ def test_refuses_india_with_no_lead_call_provider_and_never_falls_back_to_calle(
 def test_accepts_and_dispatches_on_staging_with_the_fake_provider(monkeypatch):
     monkeypatch.setenv("OUTBOUND_AGENT_CALLS_ENABLED", "true")
     monkeypatch.setenv("OUTBOUND_FAKE_PROVIDER", "true")
-    monkeypatch.setenv("CALLISMATIC_STAGE", "staging")
+    monkeypatch.setenv("AXXESS_SUITE_STAGE", "staging")
     dispatched = MagicMock()
     monkeypatch.setattr(web, "dispatch_outbound_job", dispatched)
     response = _post()
@@ -87,7 +89,17 @@ def test_the_fake_provider_never_runs_outside_staging(monkeypatch):
     monkeypatch.setenv("OUTBOUND_FAKE_PROVIDER", "true")
     with pytest.raises(ProviderUnavailable):
         provider_for(PHONE)
-    monkeypatch.setenv("CALLISMATIC_STAGE", "production")
+    monkeypatch.setenv("AXXESS_SUITE_STAGE", "production")
+    with pytest.raises(ProviderUnavailable):
+        provider_for(PHONE)
+
+
+def test_the_old_stage_variable_still_turns_on_the_fake_provider(monkeypatch):
+    # The staging stack's generated secret still carries CALLISMATIC_STAGE=staging.
+    monkeypatch.setenv("OUTBOUND_FAKE_PROVIDER", "true")
+    monkeypatch.setenv("CALLISMATIC_STAGE", "staging")
+    assert provider_for(PHONE) is not None
+    monkeypatch.setenv("AXXESS_SUITE_STAGE", "production")  # the suite's switch wins
     with pytest.raises(ProviderUnavailable):
         provider_for(PHONE)
 
@@ -172,6 +184,41 @@ def test_no_provider_reports_provider_unavailable():
     assert emitted
 
 
+# --- the call.completed.v1 contract (plan step 15) ----------------------------------------------
+
+
+def _broken(task, phone):
+    raise RuntimeError("boom")
+
+
+@pytest.mark.parametrize("run", [
+    pytest.param(lambda: _run(CallReport(outcome="interested", summary="Wants a demo.", action_items=["Send deck"],
+                                         accepted_slot_start="2026-11-17T05:30:00Z")), id="interested-with-slot"),
+    pytest.param(lambda: _run(CallReport(outcome="interested", summary="Asked not to be called.",
+                                         accepted_slot_start="2026-11-17T05:30:00Z",
+                                         follow_up_at="2026-11-20T05:30:00Z", opted_out=True)), id="opted-out"),
+    pytest.param(lambda: _run(CallReport(outcome="call_back", summary="Busy.", follow_up_at="2026-11-20T05:30:00Z")),
+                 id="call-back"),
+    pytest.param(lambda: _run(turns=False), id="no-answer"),
+    pytest.param(lambda: _run(provider=_broken), id="provider-error"),
+])
+def test_every_call_completed_event_matches_the_still_schema(run):
+    # Validated against the schema in the installed still-client, so a schema change in STILL
+    # fails here before a producer ships data STILL rejects.
+    _, emitted, _ = run()
+    assert len(emitted) == 1
+    source, event_type, data, kw = emitted[0]
+    still_client.build(source, event_type, data, key=kw["key"])
+
+
+def test_a_job_with_no_provider_reports_a_valid_event():
+    emitted = []
+    run_outbound_job(_request(), slots_fn=lambda c: [],
+                     emit_fn=lambda source, event_type, data, **kw: emitted.append((source, event_type, data, kw)))
+    source, event_type, data, kw = emitted[0]
+    still_client.build(source, event_type, data, key=kw["key"])
+
+
 # --- dispatch -----------------------------------------------------------------------------------
 
 
@@ -203,3 +250,94 @@ def test_the_lead_brief_is_background_only_and_optional():
 def test_an_overlong_brief_is_refused_at_the_api():
     response = _post({**BODY, "context": "x" * 1501})
     assert response.status_code == 422
+
+
+# --- customer calls (stack org routing, 2026-11-20) ---------------------------------------------
+
+TRIAXIS_ORG = "99999999-8888-7777-6666-555555555555"
+CUSTOMER = {"caller_id": "+919800000001", "organization_name": "Sharma Realty",
+            "call_purpose": "Ask whether they still want to view the 2BHK flat they enquired about."}
+
+
+@pytest.fixture
+def triaxis_org(monkeypatch):
+    monkeypatch.setenv("TRIAXIS_ORGANIZATION_ID", TRIAXIS_ORG)
+    monkeypatch.setenv("TRIAXIS_CALLER_IDS", "+61400000001, +919000000000")
+
+
+def _customer_run(request, slots_fn=None):
+    calls, emitted = [], []
+
+    def place(task, phone, **kw):
+        calls.append((task, phone, kw))
+        return {"transcript_turns": [{"speaker": "contact", "text": "yes"}]}
+
+    data = run_outbound_job(
+        request, provider=place,
+        classify=MagicMock(return_value=CallReport(outcome="interested", summary="Wants a viewing.",
+                                                   accepted_slot_start=SLOT[0].isoformat())),
+        slots_fn=slots_fn or MagicMock(return_value=[SLOT]),
+        emit_fn=lambda source, event_type, data, **kw: emitted.append(data),
+    )
+    return data, calls, emitted
+
+
+def test_a_customer_call_goes_out_from_its_own_caller_id_as_that_organization(triaxis_org):
+    slots = MagicMock(return_value=[SLOT])
+    data, [(task, phone, kw)], [event] = _customer_run(_request(**CUSTOMER), slots_fn=slots)
+    assert kw == {"caller_id": "+919800000001"}
+    assert "on behalf of Sharma Realty" in task and "2BHK" in task
+    assert "Triaxis" not in task and "AXXESS" not in task
+    slots.assert_not_called()
+    assert data["accepted_slot"] is None, "the Triaxis founder's calendar is never offered to a customer's lead"
+    assert event["job_id"] == JOB and event["organization_id"] == ORG
+
+
+def test_a_triaxis_call_is_unchanged(triaxis_org):
+    calls = []
+    run_outbound_job(_request(organization_id=TRIAXIS_ORG),
+                     provider=lambda task, phone: calls.append(task) or {"transcript_turns": []},
+                     slots_fn=lambda c: [SLOT], emit_fn=lambda *a, **k: None)
+    assert "on behalf of Triaxis Ventures" in calls[0]
+
+
+@pytest.mark.parametrize("over, reason", [
+    ({}, "caller_id_required"),
+    ({**CUSTOMER, "caller_id": "+919000000000"}, "triaxis_caller_id"),
+    ({**CUSTOMER, "organization_name": None}, "organization_details_required"),
+    ({**CUSTOMER, "call_purpose": None}, "organization_details_required"),
+])
+def test_a_customer_call_without_its_own_identity_is_refused_and_reported(triaxis_org, over, reason):
+    data, calls, emitted = _customer_run(_request(**over))
+    assert calls == [], "no call is placed"
+    assert (data["status"], data["failure_reason"]) == ("failed", reason)
+    assert emitted, "AXXESS still hears back"
+
+
+def test_a_caller_id_marks_a_customer_call_even_without_the_triaxis_org_setting():
+    data, calls, _ = _customer_run(_request(caller_id="+919800000001"))
+    assert calls == [] and data["failure_reason"] == "organization_details_required"
+
+
+def test_the_endpoint_refuses_a_customer_call_without_its_caller_id(monkeypatch, triaxis_org):
+    monkeypatch.setenv("OUTBOUND_AGENT_CALLS_ENABLED", "true")
+    dispatched = MagicMock()
+    monkeypatch.setattr(web, "dispatch_outbound_job", dispatched)
+    response = _post()
+    assert (response.status_code, response.json()) == (422, {"error": "caller_id_required"})
+    dispatched.assert_not_called()
+
+
+def test_the_endpoint_accepts_a_complete_customer_call_on_staging(monkeypatch, triaxis_org):
+    for name, value in {"OUTBOUND_AGENT_CALLS_ENABLED": "true", "OUTBOUND_FAKE_PROVIDER": "true",
+                        "AXXESS_SUITE_STAGE": "staging"}.items():
+        monkeypatch.setenv(name, value)
+    dispatched = MagicMock()
+    monkeypatch.setattr(web, "dispatch_outbound_job", dispatched)
+    assert _post({**BODY, **CUSTOMER}).status_code == 202
+    assert dispatched.call_args.args[0].caller_id == "+919800000001"
+
+
+def test_a_malformed_caller_id_is_rejected(monkeypatch):
+    monkeypatch.setenv("OUTBOUND_AGENT_CALLS_ENABLED", "true")
+    assert _post({**BODY, **CUSTOMER, "caller_id": "98000"}).status_code == 422

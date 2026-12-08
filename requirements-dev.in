@@ -1,0 +1,8 @@
+# Test-only additions; the runtime deps come from pyproject.toml (extras google, whatsapp).
+# Regenerate requirements-dev.txt with:
+#   uv pip compile pyproject.toml requirements-dev.in --extra google --extra whatsapp --generate-hashes \
+#     --only-binary :all: --python-version 3.12 --python-platform x86_64-manylinux_2_28 \
+#     --exclude-newer <7 days ago> -o requirements-dev.txt
+pytest
+httpx
+jsonschema

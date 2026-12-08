@@ -6,17 +6,19 @@ meeting notes — and, as one of those functions, listens to the voicemails you'
 deciding what needs you and quietly handling or blocking the rest.
 
 In the Triaxis stack, Callismatic does **sales and outreach**: it triages inbound calls, voicemails
-and WhatsApp messages, researches the caller's company on the web (SerpApi), places callbacks
-through CALL-E, and sends every lead that needs a decision to AXXESS as a task through STILL. The
+and WhatsApp messages, researches the caller's company on the web (SerpApi), and sends every lead that needs a decision to AXXESS as a task through STILL. The
 founder describes its job as automating sales, marketing and cold calls; outbound cold-call or
 marketing campaigns beyond triage-driven callbacks are not built yet (*founder-stated scope*).
+**Outbound calls to leads in India wait on DLT registration with TRAI** (plus counsel sign-off and a
+DLT-registered voice provider); CALL-E callbacks use development and test numbers only. See
+[the outbound section](#outbound-agent-calls-from-axxess-built-2026-11-13-off) below (checked 2026-11-20).
 See [Part of the Triaxis stack](#part-of-the-triaxis-stack).
 
 ### Status, checked 2026-10-29
 
 | | State | Evidence |
 |---|---|---|
-| Production app | **Live** on AWS Lambda (us-east-1) behind a Function URL | `/api/digest` returned 200 on 2026-10-29; see [Deployment](#deployment) |
+| Production app | **Live** on AWS Lambda (us-east-1) behind a Function URL; customer-call code deployed 2026-11-26, calls off | `/api/digest` returned 200 on 2026-10-29; it now needs an API key and answered 401 without one on 2026-11-26. See [Deployment](#deployment) |
 | STILL publishing | **Live and verified end to end 2026-10-29**: Lambda redeployed 12:22 UTC with `STILL_EVENT_BUS_ARN` set; two synthetic leads sent through live `/api/triage/text` became AXXESS tasks `fa971d9e` and `556eb2bb` | Code in [PR #8](https://github.com/axxess-triaxis/callismatic/pull/8) (merged as ae4ddcb); run recorded in [STILL#1](https://github.com/axxess-triaxis/STILL/pull/1); STILL's idempotency records for both events read COMPLETED with those task ids |
 | Tests | **141 passed** | [PR #8](https://github.com/axxess-triaxis/callismatic/pull/8) (135 before, plus 6 STILL tests) |
 | Earlier production fix | `aws login` sessions readable, tests isolated from the real AWS config | [PR #7](https://github.com/axxess-triaxis/callismatic/pull/7), deployed 2026-10-27 |
@@ -36,8 +38,8 @@ TRIaxis's public repository at
 Built on the [Strands Agents SDK](https://strandsagents.com/) running on **Amazon Bedrock**
 and **Amazon Nova**, for the [Agents for Humans Hackathon](https://agentsforhumans.devpost.com/)
 — **Professional Agents** track — with real integrations across the rest of the stack: real
-transcription via [AssemblyAI](https://www.assemblyai.com/), real outbound callbacks via
-[CALL-E](https://heycall-e.com/), meeting notes, a synced Google Sheets CRM, Google Calendar
+transcription via [AssemblyAI](https://www.assemblyai.com/), outbound callbacks via
+[CALL-E](https://heycall-e.com/) (development and test numbers; real calls in India wait on DLT), meeting notes, a synced Google Sheets CRM, Google Calendar
 availability/booking, a Twilio-backed SMS/verify number, and a WhatsApp Business
 receiver/sender — all on the same triage pipeline. It is also fully configurable as an
 **Amazon Alexa+** tool source: the same app exposes a spec-compliant MCP server (see
@@ -418,7 +420,7 @@ ASGI-to-Lambda adapter.
 Google, Todoist, WhatsApp) mocked at the boundary so the suite (95 tests) runs with no live
 credentials.
 
-**Language/runtime** — Python 3.11+, `asyncio` for the concurrent triage path,
+**Language/runtime** — Python 3.12+, `asyncio` for the concurrent triage path,
 `python-dotenv` for local `.env` loading.
 
 ## How the stack fits together
@@ -845,11 +847,46 @@ Production status (2026-11-14):
   Any change to its wording needs a fresh approval. The AI-disclosure wording still needs counsel's
   sign-off, since India's rules for AI voice calls are reported as draft.
 
+#### Customer calls (built 2026-11-20, off)
+
+One shared deployment places calls for every AXXESS organization. A call is a **customer call** when
+the job carries a `caller_id`, or when its `organization_id` is not `TRIAXIS_ORGANIZATION_ID`. A customer
+call:
+- must carry the organization's own `caller_id` (E.164), `organization_name` and `call_purpose`;
+  otherwise it is refused (`caller_id_required`, `organization_details_required`). The endpoint answers
+  422, and a job that reaches the worker reports the reason back as a failed call;
+- is never placed from a Triaxis number (`TRIAXIS_CALLER_IDS`; refused as `triaxis_caller_id`);
+- goes to the provider as `provider(task, phone, caller_id=...)`, so the customer's number is shown;
+- says the agent is calling for that organization, states the organization's purpose, and never
+  offers demo slots, because those come from the Triaxis founder's calendar;
+- reports `call.completed.v1` with its `job_id`, which STILL files in that organization through
+  AXXESS `/api/stack/results`.
+
+Production status (2026-11-26): deployed, still off.
+- Founder go: "Yes, go" (2026-11-26). Staging first: `master` `b65fd7e` merged into `deploy/staging` as
+  `0b25f6f` (same files as `master`); the workflow ran 197 unit tests (all passed) and set the staging
+  function to `sha256:e281871e...` at 04:29 UTC. The AXXESS stack test then passed 7 of 7 against it
+  (AXXESSTRIAXIS run 45755553018, 04:29 to 04:40 UTC).
+- Production `callismatic` was moved to that same digest, not a rebuild, at 04:45:08 UTC: Active,
+  update successful. Roll back to `sha256:941f7458...` (`72d6b82`, 2026-11-20).
+- Live check, 04:45 to 04:56 UTC: no-key `/api/digest`, `/` and `/api/todos` answered 401, `GET /webhook`
+  403 and an empty `POST /api/outbound-calls` 422, the same as before the switch. CloudWatch showed 0
+  errors in 8 requests. The first cold start hit Lambda's 10 second init limit (9999.66 ms), as the
+  old image did on 2026-11-14 and 2026-11-20.
+- Not set yet: `TRIAXIS_ORGANIZATION_ID` and `TRIAXIS_CALLER_IDS` on the function (founder step), and
+  `OUTBOUND_AGENT_CALLS_ENABLED`. No call can be placed: no provider route is registered, and DLT, TDRA
+  and counsel sign-off are not recorded.
+
+Triaxis's own calls are unchanged. The founder approved the customer-call script in `outbound.build_task`
+on 2026-11-20 ("Approve and merge", on PR #21). Any change to its wording needs a fresh approval, and
+the AI-disclosure wording still needs counsel's sign-off. Outbound calls write nothing to the
+digest, blocklist or corrections stores, so no store holds one organization's call data for another.
+
 ### Publishing to STILL (switched on in production 2026-10-29)
 
 STILL is Triaxis Ventures' cross-product event bus (EventBridge `still`, ap-southeast-2). After
 every triage, `triage.py` publishes a `triaxis.callismatic` / `lead.triaged.v1` event
-(`still_emit.py`, vendored from the STILL repo). STILL turns leads and important items that need
+(through `still_client.emit`, from the `still-client` package STILL publishes). STILL turns leads and important items that need
 a decision into AXXESS tasks. Publishing is off unless `STILL_EVENT_BUS_ARN` is set, and like CRM
 sync it never blocks triage. The event id is derived from the item (`sms:<id>`,
 `whatsapp:<id>`, or the voicemail file name), so re-triaging the same item never makes a second
@@ -878,8 +915,8 @@ into one stack.
 |---|---|---|
 | [AXXESS TRIaxis](https://github.com/axxess-triaxis/AXXESSTRIAXIS) | The product we sell: an AI operating platform with governance and a human in the loop | Product: [investor.triaxisventures.com](https://investor.triaxisventures.com) (demo); [Live Beta](https://landing.triaxisventures.com) (sign-in) |
 | [PORT4LLEO](https://github.com/axxess-triaxis/port4lleo) | Governance, security checks, builder analysis, product improvements | Live at [port4leo-sigma.vercel.app](https://port4leo-sigma.vercel.app) |
-| [Callismatic](https://github.com/axxess-triaxis/callismatic) | Sales and outreach: triages inbound calls and messages, researches leads, places callbacks | Live on AWS Lambda (us-east-1); publishes to STILL since 2026-10-29, verified end to end |
-| [Omnidamus](https://github.com/axxess-triaxis/Omnidamus) | SMS, WhatsApp and email outreach and customer service | Deployed on AWS (ap-southeast-2); publishes to STILL since 2026-10-29, verified end to end; WhatsApp replies blocked on Meta's display-name review |
+| [Callismatic](https://github.com/axxess-triaxis/callismatic) | Sales and outreach: triages inbound calls and messages, researches leads; outbound calls are built and off | Live on AWS Lambda (us-east-1); publishes to STILL since 2026-10-29, verified end to end; outbound calls wait on DLT registration with TRAI (checked 2026-11-20) |
+| [Omnidamus](https://github.com/axxess-triaxis/Omnidamus) | SMS, WhatsApp and email outreach and customer service | Deployed on AWS (ap-southeast-2); publishes to STILL since 2026-10-29, verified end to end; WhatsApp messages delivering since 2026-10-29, after Meta's display-name review cleared (checked 2026-11-20) |
 | [STILL](https://github.com/axxess-triaxis/STILL) | The event bus that joins them: Callismatic leads and Omnidamus completed conversations become AXXESS tasks | Deployed (EventBridge, ap-southeast-2); STILL to AXXESS verified live 2026-10-29 |
 
 The founder's aim is a roughly 80% automated company with the founder as the human in the
@@ -889,3 +926,13 @@ also states that every product except AXXESS TRIaxis was built at zero increment
 *Both are founder-stated, source artifact needed.* The known running costs are small and paid
 from AWS credits: STILL is estimated at under USD 2 a month, Omnidamus keeps a Route 53 zone at
 USD 0.50 a month, and Amazon Bedrock tokens are billed per use.
+
+<!-- readme-activity:start (generated; edits here are overwritten) -->
+## Recent changes
+
+<sub>Generated 2026-12-06 from this repository's history, last 14 days. Documentation, dependency and housekeeping changes are left out.</sub>
+
+| Date | Change |
+|---|---|
+| 2026-11-25 | [Weekly README refresh](https://github.com/axxess-triaxis/callismatic/pull/22) |
+<!-- readme-activity:end -->
