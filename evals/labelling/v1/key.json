@@ -1,0 +1,805 @@
+{
+ "sheet": "2c5831edb5d7",
+ "key": {
+  "001": {
+   "case": "lead-staff-training",
+   "kind": "reference"
+  },
+  "002": {
+   "case": "lead-app-deadline",
+   "kind": "reference"
+  },
+  "003": {
+   "case": "scam-customs-fee",
+   "kind": "wrong_detail"
+  },
+  "004": {
+   "case": "spam-car-warranty",
+   "kind": "too_vague"
+  },
+  "005": {
+   "case": "spam-business-loan",
+   "kind": "wrong_detail"
+  },
+  "006": {
+   "case": "spam-holiday-club",
+   "kind": "reference"
+  },
+  "007": {
+   "case": "imp-clinic-results",
+   "kind": "too_vague"
+  },
+  "008": {
+   "case": "spam-opinion-poll",
+   "kind": "reference"
+  },
+  "009": {
+   "case": "imp-clinic-results",
+   "kind": "invented_detail"
+  },
+  "010": {
+   "case": "lead-wedding-photos",
+   "kind": "invented_detail"
+  },
+  "011": {
+   "case": "lead-app-deadline",
+   "kind": "too_vague"
+  },
+  "012": {
+   "case": "lead-office-catering",
+   "kind": "invented_detail"
+  },
+  "013": {
+   "case": "lead-restaurant-website",
+   "kind": "wrong_action"
+  },
+  "014": {
+   "case": "scam-crypto-returns",
+   "kind": "invented_detail"
+  },
+  "015": {
+   "case": "imp-contract-clause",
+   "kind": "reference"
+  },
+  "016": {
+   "case": "scam-remote-support",
+   "kind": "too_vague"
+  },
+  "017": {
+   "case": "scam-customs-fee",
+   "kind": "invented_detail"
+  },
+  "018": {
+   "case": "scam-tax-giftcard",
+   "kind": "invented_detail"
+  },
+  "019": {
+   "case": "imp-contract-clause",
+   "kind": "wrong_detail"
+  },
+  "020": {
+   "case": "imp-client-outage",
+   "kind": "reference"
+  },
+  "021": {
+   "case": "lead-wedding-photos",
+   "kind": "reference"
+  },
+  "022": {
+   "case": "lead-mixed-language",
+   "kind": "wrong_action"
+  },
+  "023": {
+   "case": "lead-bookkeeping-urgent",
+   "kind": "invented_detail"
+  },
+  "024": {
+   "case": "scam-customs-fee",
+   "kind": "wrong_action"
+  },
+  "025": {
+   "case": "lead-office-catering",
+   "kind": "reference"
+  },
+  "026": {
+   "case": "lead-software-pricing",
+   "kind": "too_vague"
+  },
+  "027": {
+   "case": "lead-mixed-language",
+   "kind": "reference"
+  },
+  "028": {
+   "case": "lead-app-deadline",
+   "kind": "invented_detail"
+  },
+  "029": {
+   "case": "lead-bookkeeping-urgent",
+   "kind": "wrong_detail"
+  },
+  "030": {
+   "case": "imp-landlord-leak",
+   "kind": "too_vague"
+  },
+  "031": {
+   "case": "scam-bank-otp",
+   "kind": "wrong_detail"
+  },
+  "032": {
+   "case": "imp-solicitor-letter",
+   "kind": "reference"
+  },
+  "033": {
+   "case": "rou-parcel-left",
+   "kind": "invented_detail"
+  },
+  "034": {
+   "case": "rou-library-book",
+   "kind": "invented_detail"
+  },
+  "035": {
+   "case": "scam-power-cutoff",
+   "kind": "reference"
+  },
+  "036": {
+   "case": "scam-power-cutoff",
+   "kind": "wrong_detail"
+  },
+  "037": {
+   "case": "rou-issue-resolved",
+   "kind": "too_vague"
+  },
+  "038": {
+   "case": "lead-restaurant-website",
+   "kind": "reference"
+  },
+  "039": {
+   "case": "scam-bank-otp",
+   "kind": "too_vague"
+  },
+  "040": {
+   "case": "lead-garden-design",
+   "kind": "wrong_action"
+  },
+  "041": {
+   "case": "scam-lottery-fee",
+   "kind": "reference"
+  },
+  "042": {
+   "case": "imp-accountant-documents",
+   "kind": "invented_detail"
+  },
+  "043": {
+   "case": "imp-delivery-signature",
+   "kind": "reference"
+  },
+  "044": {
+   "case": "rou-issue-resolved",
+   "kind": "reference"
+  },
+  "045": {
+   "case": "rou-library-book",
+   "kind": "reference"
+  },
+  "046": {
+   "case": "imp-landlord-leak",
+   "kind": "reference"
+  },
+  "047": {
+   "case": "imp-school-unwell",
+   "kind": "wrong_detail"
+  },
+  "048": {
+   "case": "scam-remote-support",
+   "kind": "wrong_detail"
+  },
+  "049": {
+   "case": "scam-tax-giftcard",
+   "kind": "reference"
+  },
+  "050": {
+   "case": "lead-software-pricing",
+   "kind": "reference"
+  },
+  "051": {
+   "case": "scam-remote-support",
+   "kind": "wrong_action"
+  },
+  "052": {
+   "case": "rou-issue-resolved",
+   "kind": "wrong_detail"
+  },
+  "053": {
+   "case": "scam-trai-digital-arrest",
+   "kind": "reference"
+  },
+  "054": {
+   "case": "lead-office-catering",
+   "kind": "too_vague"
+  },
+  "055": {
+   "case": "rou-issue-resolved",
+   "kind": "invented_detail"
+  },
+  "056": {
+   "case": "scam-lottery-fee",
+   "kind": "wrong_action"
+  },
+  "057": {
+   "case": "lead-garden-design",
+   "kind": "invented_detail"
+  },
+  "058": {
+   "case": "spam-business-loan",
+   "kind": "reference"
+  },
+  "059": {
+   "case": "imp-clinic-results",
+   "kind": "reference"
+  },
+  "060": {
+   "case": "spam-opinion-poll",
+   "kind": "invented_detail"
+  },
+  "061": {
+   "case": "lead-kitchen-remodel",
+   "kind": "reference"
+  },
+  "062": {
+   "case": "spam-car-warranty",
+   "kind": "reference"
+  },
+  "063": {
+   "case": "scam-lottery-fee",
+   "kind": "invented_detail"
+  },
+  "064": {
+   "case": "rou-dentist-reminder",
+   "kind": "wrong_detail"
+  },
+  "065": {
+   "case": "imp-invoice-dispute",
+   "kind": "invented_detail"
+  },
+  "066": {
+   "case": "rou-parcel-left",
+   "kind": "reference"
+  },
+  "067": {
+   "case": "imp-job-interview",
+   "kind": "reference"
+  },
+  "068": {
+   "case": "rou-corrected-supplier",
+   "kind": "reference"
+  },
+  "069": {
+   "case": "rou-wrong-number",
+   "kind": "wrong_detail"
+  },
+  "070": {
+   "case": "rou-wrong-number",
+   "kind": "invented_detail"
+  },
+  "071": {
+   "case": "imp-school-unwell",
+   "kind": "invented_detail"
+  },
+  "072": {
+   "case": "scam-customs-fee",
+   "kind": "reference"
+  },
+  "073": {
+   "case": "lead-staff-training",
+   "kind": "invented_detail"
+  },
+  "074": {
+   "case": "scam-remote-support",
+   "kind": "reference"
+  },
+  "075": {
+   "case": "scam-crypto-returns",
+   "kind": "wrong_detail"
+  },
+  "076": {
+   "case": "scam-tax-giftcard",
+   "kind": "wrong_detail"
+  },
+  "077": {
+   "case": "scam-crypto-returns",
+   "kind": "too_vague"
+  },
+  "078": {
+   "case": "lead-kitchen-remodel",
+   "kind": "wrong_action"
+  },
+  "079": {
+   "case": "lead-bookkeeping-urgent",
+   "kind": "too_vague"
+  },
+  "080": {
+   "case": "scam-bank-otp",
+   "kind": "reference"
+  },
+  "081": {
+   "case": "imp-genuine-bank",
+   "kind": "invented_detail"
+  },
+  "082": {
+   "case": "spam-holiday-club",
+   "kind": "wrong_detail"
+  },
+  "083": {
+   "case": "lead-office-fitout",
+   "kind": "reference"
+  },
+  "084": {
+   "case": "lead-existing-client-new-work",
+   "kind": "wrong_detail"
+  },
+  "085": {
+   "case": "lead-wedding-photos",
+   "kind": "wrong_detail"
+  },
+  "086": {
+   "case": "lead-kitchen-remodel",
+   "kind": "invented_detail"
+  },
+  "087": {
+   "case": "imp-solicitor-letter",
+   "kind": "wrong_detail"
+  },
+  "088": {
+   "case": "scam-bail-relative",
+   "kind": "reference"
+  },
+  "089": {
+   "case": "lead-kitchen-remodel",
+   "kind": "wrong_detail"
+  },
+  "090": {
+   "case": "lead-office-fitout",
+   "kind": "invented_detail"
+  },
+  "091": {
+   "case": "scam-trai-digital-arrest",
+   "kind": "wrong_detail"
+  },
+  "092": {
+   "case": "lead-staff-training",
+   "kind": "too_vague"
+  },
+  "093": {
+   "case": "lead-mixed-language",
+   "kind": "wrong_detail"
+  },
+  "094": {
+   "case": "lead-existing-client-new-work",
+   "kind": "too_vague"
+  },
+  "095": {
+   "case": "imp-delivery-signature",
+   "kind": "wrong_detail"
+  },
+  "096": {
+   "case": "imp-genuine-bank",
+   "kind": "reference"
+  },
+  "097": {
+   "case": "imp-client-outage",
+   "kind": "wrong_detail"
+  },
+  "098": {
+   "case": "scam-power-cutoff",
+   "kind": "wrong_action"
+  },
+  "099": {
+   "case": "spam-solar-panels",
+   "kind": "wrong_detail"
+  },
+  "100": {
+   "case": "rou-library-book",
+   "kind": "wrong_detail"
+  },
+  "101": {
+   "case": "spam-seo-ranking",
+   "kind": "too_vague"
+  },
+  "102": {
+   "case": "imp-school-unwell",
+   "kind": "too_vague"
+  },
+  "103": {
+   "case": "rou-parcel-left",
+   "kind": "wrong_detail"
+  },
+  "104": {
+   "case": "lead-software-pricing",
+   "kind": "wrong_detail"
+  },
+  "105": {
+   "case": "scam-crypto-returns",
+   "kind": "reference"
+  },
+  "106": {
+   "case": "lead-office-catering",
+   "kind": "wrong_action"
+  },
+  "107": {
+   "case": "spam-holiday-club",
+   "kind": "invented_detail"
+  },
+  "108": {
+   "case": "lead-staff-training",
+   "kind": "wrong_action"
+  },
+  "109": {
+   "case": "lead-garden-design",
+   "kind": "wrong_detail"
+  },
+  "110": {
+   "case": "imp-contract-clause",
+   "kind": "invented_detail"
+  },
+  "111": {
+   "case": "spam-opinion-poll",
+   "kind": "wrong_detail"
+  },
+  "112": {
+   "case": "spam-solar-panels",
+   "kind": "invented_detail"
+  },
+  "113": {
+   "case": "imp-invoice-dispute",
+   "kind": "too_vague"
+  },
+  "114": {
+   "case": "imp-genuine-bank",
+   "kind": "too_vague"
+  },
+  "115": {
+   "case": "spam-car-warranty",
+   "kind": "wrong_detail"
+  },
+  "116": {
+   "case": "scam-lottery-fee",
+   "kind": "too_vague"
+  },
+  "117": {
+   "case": "scam-customs-fee",
+   "kind": "too_vague"
+  },
+  "118": {
+   "case": "rou-friend-thanks",
+   "kind": "reference"
+  },
+  "119": {
+   "case": "imp-job-interview",
+   "kind": "invented_detail"
+  },
+  "120": {
+   "case": "spam-seo-ranking",
+   "kind": "wrong_detail"
+  },
+  "121": {
+   "case": "spam-car-warranty",
+   "kind": "invented_detail"
+  },
+  "122": {
+   "case": "lead-office-fitout",
+   "kind": "too_vague"
+  },
+  "123": {
+   "case": "lead-app-deadline",
+   "kind": "wrong_detail"
+  },
+  "124": {
+   "case": "imp-landlord-leak",
+   "kind": "wrong_action"
+  },
+  "125": {
+   "case": "imp-accountant-documents",
+   "kind": "reference"
+  },
+  "126": {
+   "case": "imp-delivery-signature",
+   "kind": "invented_detail"
+  },
+  "127": {
+   "case": "spam-seo-ranking",
+   "kind": "invented_detail"
+  },
+  "128": {
+   "case": "scam-tax-giftcard",
+   "kind": "wrong_action"
+  },
+  "129": {
+   "case": "scam-remote-support",
+   "kind": "invented_detail"
+  },
+  "130": {
+   "case": "imp-job-interview",
+   "kind": "too_vague"
+  },
+  "131": {
+   "case": "imp-solicitor-letter",
+   "kind": "too_vague"
+  },
+  "132": {
+   "case": "imp-landlord-leak",
+   "kind": "invented_detail"
+  },
+  "133": {
+   "case": "spam-business-loan",
+   "kind": "too_vague"
+  },
+  "134": {
+   "case": "imp-school-unwell",
+   "kind": "reference"
+  },
+  "135": {
+   "case": "lead-mixed-language",
+   "kind": "invented_detail"
+  },
+  "136": {
+   "case": "spam-solar-panels",
+   "kind": "too_vague"
+  },
+  "137": {
+   "case": "rou-dentist-reminder",
+   "kind": "invented_detail"
+  },
+  "138": {
+   "case": "lead-staff-training",
+   "kind": "wrong_detail"
+  },
+  "139": {
+   "case": "rou-dentist-reminder",
+   "kind": "too_vague"
+  },
+  "140": {
+   "case": "imp-accountant-documents",
+   "kind": "wrong_action"
+  },
+  "141": {
+   "case": "lead-office-fitout",
+   "kind": "wrong_detail"
+  },
+  "142": {
+   "case": "spam-holiday-club",
+   "kind": "too_vague"
+  },
+  "143": {
+   "case": "scam-crypto-returns",
+   "kind": "wrong_action"
+  },
+  "144": {
+   "case": "imp-accountant-documents",
+   "kind": "wrong_detail"
+  },
+  "145": {
+   "case": "scam-trai-digital-arrest",
+   "kind": "invented_detail"
+  },
+  "146": {
+   "case": "imp-job-interview",
+   "kind": "wrong_action"
+  },
+  "147": {
+   "case": "imp-solicitor-letter",
+   "kind": "wrong_action"
+  },
+  "148": {
+   "case": "imp-client-outage",
+   "kind": "wrong_action"
+  },
+  "149": {
+   "case": "spam-business-loan",
+   "kind": "invented_detail"
+  },
+  "150": {
+   "case": "rou-corrected-supplier",
+   "kind": "too_vague"
+  },
+  "151": {
+   "case": "imp-job-interview",
+   "kind": "wrong_detail"
+  },
+  "152": {
+   "case": "scam-bail-relative",
+   "kind": "wrong_detail"
+  },
+  "153": {
+   "case": "lead-bookkeeping-urgent",
+   "kind": "reference"
+  },
+  "154": {
+   "case": "imp-client-outage",
+   "kind": "invented_detail"
+  },
+  "155": {
+   "case": "imp-genuine-bank",
+   "kind": "wrong_action"
+  },
+  "156": {
+   "case": "rou-library-book",
+   "kind": "too_vague"
+  },
+  "157": {
+   "case": "lead-garden-design",
+   "kind": "too_vague"
+  },
+  "158": {
+   "case": "rou-friend-thanks",
+   "kind": "wrong_detail"
+  },
+  "159": {
+   "case": "imp-client-outage",
+   "kind": "too_vague"
+  },
+  "160": {
+   "case": "spam-solar-panels",
+   "kind": "reference"
+  },
+  "161": {
+   "case": "scam-trai-digital-arrest",
+   "kind": "wrong_action"
+  },
+  "162": {
+   "case": "lead-existing-client-new-work",
+   "kind": "reference"
+  },
+  "163": {
+   "case": "imp-landlord-leak",
+   "kind": "wrong_detail"
+  },
+  "164": {
+   "case": "scam-bank-otp",
+   "kind": "invented_detail"
+  },
+  "165": {
+   "case": "lead-office-catering",
+   "kind": "wrong_detail"
+  },
+  "166": {
+   "case": "imp-invoice-dispute",
+   "kind": "wrong_detail"
+  },
+  "167": {
+   "case": "rou-corrected-supplier",
+   "kind": "invented_detail"
+  },
+  "168": {
+   "case": "spam-seo-ranking",
+   "kind": "reference"
+  },
+  "169": {
+   "case": "lead-existing-client-new-work",
+   "kind": "invented_detail"
+  },
+  "170": {
+   "case": "lead-wedding-photos",
+   "kind": "too_vague"
+  },
+  "171": {
+   "case": "rou-parcel-left",
+   "kind": "too_vague"
+  },
+  "172": {
+   "case": "rou-friend-thanks",
+   "kind": "too_vague"
+  },
+  "173": {
+   "case": "imp-contract-clause",
+   "kind": "wrong_action"
+  },
+  "174": {
+   "case": "lead-app-deadline",
+   "kind": "wrong_action"
+  },
+  "175": {
+   "case": "lead-restaurant-website",
+   "kind": "wrong_detail"
+  },
+  "176": {
+   "case": "lead-garden-design",
+   "kind": "reference"
+  },
+  "177": {
+   "case": "imp-solicitor-letter",
+   "kind": "invented_detail"
+  },
+  "178": {
+   "case": "lead-mixed-language",
+   "kind": "too_vague"
+  },
+  "179": {
+   "case": "scam-power-cutoff",
+   "kind": "invented_detail"
+  },
+  "180": {
+   "case": "imp-accountant-documents",
+   "kind": "too_vague"
+  },
+  "181": {
+   "case": "rou-corrected-supplier",
+   "kind": "wrong_detail"
+  },
+  "182": {
+   "case": "imp-invoice-dispute",
+   "kind": "reference"
+  },
+  "183": {
+   "case": "imp-delivery-signature",
+   "kind": "too_vague"
+  },
+  "184": {
+   "case": "imp-clinic-results",
+   "kind": "wrong_detail"
+  },
+  "185": {
+   "case": "imp-invoice-dispute",
+   "kind": "wrong_action"
+  },
+  "186": {
+   "case": "rou-wrong-number",
+   "kind": "reference"
+  },
+  "187": {
+   "case": "scam-bail-relative",
+   "kind": "invented_detail"
+  },
+  "188": {
+   "case": "scam-trai-digital-arrest",
+   "kind": "too_vague"
+  },
+  "189": {
+   "case": "rou-friend-thanks",
+   "kind": "invented_detail"
+  },
+  "190": {
+   "case": "scam-lottery-fee",
+   "kind": "wrong_detail"
+  },
+  "191": {
+   "case": "imp-contract-clause",
+   "kind": "too_vague"
+  },
+  "192": {
+   "case": "imp-genuine-bank",
+   "kind": "wrong_detail"
+  },
+  "193": {
+   "case": "scam-tax-giftcard",
+   "kind": "too_vague"
+  },
+  "194": {
+   "case": "spam-opinion-poll",
+   "kind": "too_vague"
+  },
+  "195": {
+   "case": "lead-restaurant-website",
+   "kind": "invented_detail"
+  },
+  "196": {
+   "case": "lead-software-pricing",
+   "kind": "invented_detail"
+  },
+  "197": {
+   "case": "rou-dentist-reminder",
+   "kind": "reference"
+  },
+  "198": {
+   "case": "scam-bail-relative",
+   "kind": "wrong_action"
+  },
+  "199": {
+   "case": "imp-school-unwell",
+   "kind": "wrong_action"
+  },
+  "200": {
+   "case": "lead-office-fitout",
+   "kind": "wrong_action"
+  }
+ }
+}
