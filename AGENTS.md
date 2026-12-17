@@ -12,6 +12,7 @@ Callismatic is a personal secretary AI agent with a phone operator built in: Wha
 - `lambda_handler.py`, `template.yaml`: Lambda entry point and SAM template
 - `infra/`: deploy role for staging
 - `tests/`: pytest suites with `conftest.py`
+- `evals/`: agent evaluation (task set, attacks, judge, labelling); read `evals/README.md`. Task set versions are frozen, and nobody but a person may fill in a label
 - `sample_voicemails/`, `demo/`: demo inputs
 - `docs/`: architecture, demo script, submission
 
@@ -20,11 +21,12 @@ Callismatic is a personal secretary AI agent with a phone operator built in: Wha
 ```bash
 pip install -r requirements-dev.txt
 PYTHONPATH=src python -m pytest -q   # CI sets CALLISMATIC_DATA_DIR to a temp dir
+PYTHONPATH=src python -m evals.gate  # offline agent evaluation gate, no key needed
 ```
 
 ## CI
 
-`ci.yml` calls the shared `axxess-workflows` Python CI (with a temporary `CALLISMATIC_DATA_DIR`) and RepoWatch on pull requests; `deploy-staging.yml` is manual.
+`ci.yml` calls the shared `axxess-workflows` Python CI (with a temporary `CALLISMATIC_DATA_DIR`) and RepoWatch on pull requests, and runs the offline agent evaluation gate; `deploy-staging.yml` is manual.
 
 ## Rules
 
