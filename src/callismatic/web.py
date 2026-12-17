@@ -130,15 +130,6 @@ app = FastAPI(title="Callismatic", lifespan=_lifespan)
 # The endpoint taken here is already wrapped in RequireReaderKey by mcp_server.build_app.
 app.router.routes.append(Route("/mcp", endpoint=mcp_asgi_app.routes[0].app, methods=None))
 
-_agent = None
-
-
-def _get_agent():
-    global _agent
-    if _agent is None:
-        _agent = build_agent()
-    return _agent
-
 
 def _require_admin(x_api_key: str | None) -> None:
     if not is_admin(x_api_key):
@@ -486,9 +477,8 @@ class TriageTextRequest(BaseModel):
 @app.post("/api/triage/text")
 def api_triage_text(body: TriageTextRequest, x_api_key: str | None = Header(None)) -> dict:
     _require_admin(x_api_key)
-    agent = _get_agent()
     result = triage_text_message(
-        agent, body.channel, body.sender, body.message_id, body.text, place_callbacks=body.place_callbacks
+        build_agent(), body.channel, body.sender, body.message_id, body.text, place_callbacks=body.place_callbacks
     )
     return {
         "file_name": result.file_name,
@@ -551,11 +541,11 @@ async def whatsapp_receive(request: Request, x_hub_signature_256: str | None = H
         raise HTTPException(status_code=403, detail="Invalid signature")
 
     payload = await request.json()
-    agent = _get_agent()
     for message in parse_incoming_messages(payload):
         # Never a phone callback from WhatsApp: the sender may not have asked to be called
         # (calling rules in India and the UAE). The message still becomes a triaged lead.
+        # A fresh agent per message: a reused one keeps every earlier sender's words in its conversation.
         triage_text_message(
-            agent, "whatsapp", message["sender"], message["message_id"], message["text"], place_callbacks=False
+            build_agent(), "whatsapp", message["sender"], message["message_id"], message["text"], place_callbacks=False
         )
     return {"status": "ok"}

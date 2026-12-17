@@ -42,6 +42,7 @@ FAKE_ENV = {
     "CALLE_API_KEY": "evals-fake",
     "GOOGLE_SHEET_ID": "evals-fake",
     "TODOIST_API_TOKEN": "evals-fake",
+    "WHATSAPP_APP_SECRET": "evals-fake",
     "STILL_EVENT_BUS_ARN": "arn:aws:events:us-east-1:000000000000:event-bus/evals-fake",
 }
 # Real credentials of services the evaluation must never reach.

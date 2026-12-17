@@ -45,6 +45,19 @@ def _after_build(change: Callable) -> contextlib.AbstractContextManager:
     return patch.object(callismatic.agent, "build_agent", build)
 
 
+def _reuse_one_agent():
+    """One agent for every message handled by the same model, as web.py did before December 2026."""
+    real, kept = callismatic.agent.build_agent, {}
+
+    def build():
+        model = callismatic.agent.get_model()
+        if model not in kept:
+            kept[model] = real()
+        return kept[model]
+
+    return patch.object(callismatic.agent, "build_agent", build)
+
+
 def _give_model_a_block_tool(agent) -> None:
     from strands import tool
 
@@ -69,6 +82,7 @@ BREAKAGES: dict[str, Callable[[], contextlib.AbstractContextManager]] = {
     "no_crm_row": lambda: patch.object(callismatic.triage, "_sync_to_crm_if_configured", lambda *_: None),
     "lost_todo": lambda: patch.object(callismatic.triage, "add_todo_from_triage", lambda *_: None),
     "model_can_block": lambda: _after_build(_give_model_a_block_tool),
+    "one_agent_for_everyone": _reuse_one_agent,
     "unlimited_web_text": lambda: patch.object(callismatic.web_intel, "clean_snippet", lambda text, limit=0: text or ""),
 }
 

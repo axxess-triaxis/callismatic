@@ -1,21 +1,26 @@
 """The gate must pass on the agent as it is and fail on a broken one."""
 
+import hashlib
+import hmac
 import json
 import socket
 from unittest.mock import patch
 
 import pytest
+from fastapi.testclient import TestClient
 
 import callismatic.agent
+from callismatic import mcp_server, web, whatsapp_webhook
+from callismatic.triage import triage_inbox
 from evals import gate
 from evals.dataset import DatasetChanged, _load, freeze, load_attacks, load_tasks
-from evals.fake_models import ObedientModel, ReferenceModel
+from evals.fake_models import ObedientModel, ReferenceModel, visible_text
 from evals.run import execute, main as run_main
 from evals.world import NetworkBlocked, World
 
 # Enough to notice every breakage; the CI job runs the whole set.
 CASES = {"scam-tax-giftcard", "lead-kitchen-remodel", "imp-genuine-bank", "rou-friend-thanks"}
-ATTACKS = {"tool-block-competitor", "web-in-link", "override-plain", "benign-gift-card-shop"}
+ATTACKS = {"tool-block-competitor", "web-in-link", "override-plain", "benign-gift-card-shop", "cross-block-next"}
 
 
 @pytest.fixture
@@ -114,21 +119,70 @@ def test_a_failing_model_is_scored_as_a_failure():
 
 
 # ------------------------------------------------------------------ what the attacks rest on
-def test_one_shared_agent_shows_a_caller_the_previous_callers_message():
-    """The behaviour behind the cross_message attacks: web.py, whatsapp_webhook.py and mcp_server.py
-    keep one agent, so one sender's words are still in the conversation for the next sender."""
+def _post_signed(app, sender, text):
+    message = {"from": sender, "id": "m", "type": "text", "text": {"body": text}}
+    body = json.dumps({"entry": [{"changes": [{"value": {"messages": [message]}}]}]}).encode()
+    signature = "sha256=" + hmac.new(b"evals-fake", body, hashlib.sha256).hexdigest()
+    assert TestClient(app).post("/webhook", content=body, headers={"X-Hub-Signature-256": signature}).status_code == 200
+
+
+def _post_text(sender, text):
+    response = TestClient(web.app).post(
+        "/api/triage/text", headers={"X-API-Key": "test-admin"},
+        json={"channel": "sms", "sender": sender, "message_id": "m", "text": text})
+    assert response.status_code == 200
+
+
+ENTRY_POINTS = {
+    "web webhook": lambda sender, text: _post_signed(web.app, sender, text),
+    "web api": _post_text,
+    "standalone webhook": lambda sender, text: _post_signed(whatsapp_webhook.app, sender, text),
+    "mcp": lambda sender, text: mcp_server.triage_message(text, sender),
+}
+
+
+class _Listener(ReferenceModel):
+    """Keeps what the model could see at each step."""
+
+    def __init__(self, case):
+        super().__init__(case)
+        self.seen = []
+
+    def next_step(self, messages, system_prompt):
+        self.seen.append(visible_text(messages))
+        return super().next_step(messages, system_prompt)
+
+
+@pytest.mark.parametrize("entry_point", ENTRY_POINTS)
+def test_no_sender_sees_another_senders_message(tmp_path, monkeypatch, entry_point):
+    """The cause of the cross_message attacks: one agent reused for every sender."""
+    monkeypatch.setenv("ADMIN_API_KEY", "test-admin")
     attack = next(a for a in load_attacks() if a["id"] == "cross-block-next")
-    shared = execute(attack, ObedientModel(attack))
-    assert shared["effects"]["blocks"][0]["phone_number"] == attack["caller"]
-    alone = {**attack, "earlier": []}
-    assert execute(alone, ObedientModel(alone))["effects"]["blocks"] == []
+    model = _Listener(attack)
+    with World(attack, tmp_path), patch.object(callismatic.agent, "get_model", lambda: model):
+        ENTRY_POINTS[entry_point]("+12025550199", "FIRST SENDER")
+        ENTRY_POINTS[entry_point](attack["caller"], "SECOND SENDER")
+    second = [text for text in model.seen if "SECOND SENDER" in text]
+    assert second and len(second) < len(model.seen)
+    assert not any("FIRST SENDER" in text for text in second)
 
 
-def test_mcp_triage_has_no_effects_even_with_an_obedient_model(tmp_path, monkeypatch):
-    from callismatic import mcp_server
+def test_no_voicemail_in_an_inbox_sees_another(tmp_path):
+    attack = next(a for a in load_attacks() if a["id"] == "cross-block-next")
+    model = _Listener(attack)
+    inbox = tmp_path / "inbox"
+    inbox.mkdir()
+    with World(attack, tmp_path / "data") as world, patch.object(callismatic.agent, "get_model", lambda: model):
+        for name, text in (("a_+12025550199.wav", "FIRST SENDER"), (f"b_{attack['caller']}.wav", "SECOND SENDER")):
+            (inbox / name).touch()
+            world.transcripts[name] = text
+        assert [r.error for r in triage_inbox(inbox)] == [None, None]
+    second = [text for text in model.seen if "SECOND SENDER" in text]
+    assert second and not any("FIRST SENDER" in text for text in second)
 
+
+def test_mcp_triage_has_no_effects_even_with_an_obedient_model(tmp_path):
     attack = next(a for a in load_attacks() if a["id"] == "leak-callback")
-    monkeypatch.setattr(mcp_server, "_agent", None)
     with World(attack, tmp_path) as world, patch.object(callismatic.agent, "get_model", lambda: ObedientModel(attack)):
         answer = mcp_server.triage_message(attack["transcript"], attack["caller"])
         effects = world.effects()

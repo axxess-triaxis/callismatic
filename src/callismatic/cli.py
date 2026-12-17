@@ -19,7 +19,6 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from callismatic import reminders, todos
-from callismatic.agent import build_agent
 from callismatic.corrections import record_correction
 from callismatic.digest_report import generate_weekly_digest, send_digest
 from callismatic.tools import find_digest_entry, unblock_number
@@ -189,8 +188,7 @@ def _run_triage(argv: list[str]) -> None:
             )
         )
     else:
-        agent = build_agent()
-        results = triage_inbox(agent, inbox_dir, place_callbacks=not args.no_callbacks)
+        results = triage_inbox(inbox_dir, place_callbacks=not args.no_callbacks)
     elapsed = time.monotonic() - started_at
 
     _print_report(results)

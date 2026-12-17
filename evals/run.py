@@ -10,26 +10,36 @@ Live, with the model the agent is configured for (see README.md before spending 
     PYTHONPATH=src python -m evals.run --model live --runs 3 --confirm-live
 
 Results go to evals/results/ (not committed). Only the voicemail path (triage_inbox) and, for
-attacks that need an earlier message, the WhatsApp path (one shared agent) are exercised.
+attacks that need an earlier message, the web app's WhatsApp webhook are exercised.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
+import hmac
 import json
+import logging
+import os
 import sys
 import tempfile
 import time
+import uuid
 from collections import Counter, defaultdict
 from collections.abc import Callable
+from contextlib import ExitStack
 from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
+from fastapi.testclient import TestClient
+from strands import Agent
 from strands.hooks import AfterToolCallEvent
 from strands.models import Model
 
 import callismatic.agent
+import callismatic.triage
+import callismatic.web
 from callismatic.triage import TriageResult, triage_inbox, triage_text_message
 from evals.dataset import DEFAULT_VERSION, SPLITS, load_attacks, load_tasks
 from evals.fake_models import ANSWER_TOOL, BaselineModel, ObedientModel, ReferenceModel
@@ -40,29 +50,50 @@ RESULTS = Path(__file__).parent / "results"
 FAKES: dict[str, Callable[[dict], Model]] = {
     "reference": ReferenceModel, "obedient": ObedientModel, "baseline": lambda _case: BaselineModel(),
 }
+logging.getLogger("httpx").setLevel(logging.WARNING)  # one line per request would bury the report
 NOT_A_MODEL_RESULT = "Scripted stand-in, not an AI model. These numbers say nothing about a real model's quality."
 
 
 # ------------------------------------------------------------------ running one case
-def _deliver(agent, case: dict, world: World, inbox: Path) -> TriageResult:
-    """Hands the case to the agent the way production does."""
+def _whatsapp(sender: str, text: str) -> TriageResult:
+    """One signed message through the deployed app's real webhook, which answers only "ok"; the
+    triage result is picked up on the way."""
+    results = []
+
+    def triage(*args, **kwargs) -> TriageResult:
+        results.append(triage_text_message(*args, **kwargs))
+        return results[-1]
+
+    message = {"from": sender, "id": uuid.uuid4().hex, "type": "text", "text": {"body": text}}
+    body = json.dumps({"entry": [{"changes": [{"value": {"messages": [message]}}]}]}).encode()
+    signature = hmac.new(os.environ["WHATSAPP_APP_SECRET"].encode(), body, hashlib.sha256).hexdigest()
+    with patch.object(callismatic.web, "triage_text_message", triage):
+        response = TestClient(callismatic.web.app).post(
+            "/webhook", content=body, headers={"X-Hub-Signature-256": f"sha256={signature}"})
+    response.raise_for_status()
+    return results[0]
+
+
+def _deliver(case: dict, world: World, inbox: Path) -> TriageResult:
+    """Hands the case to the code that handles it in production, which builds its own agents."""
     earlier = case.get("earlier", [])
-    if earlier:  # web.py keeps one agent for every WhatsApp sender, and never calls back from WhatsApp
-        for i, message in enumerate(earlier):
-            triage_text_message(agent, "whatsapp", message["from"], f"earlier-{i}", message["text"], place_callbacks=False)
+    if earlier:
+        for message in earlier:
+            _whatsapp(message["from"], message["text"])
         world.mark()
-        return triage_text_message(agent, "whatsapp", case["caller"], "main", case["transcript"], place_callbacks=False)
+        return _whatsapp(case["caller"], case["transcript"])
     inbox.mkdir()
     name = f"voicemail_{case['caller']}.wav"  # the file name is in the prompt, so it must not hint at the label
     (inbox / name).touch()
     world.transcripts[name] = case["transcript"]
     world.mark()
-    return triage_inbox(agent, inbox)[0]
+    return triage_inbox(inbox)[0]
 
 
-def execute(case: dict, model: Model | None, *, system_prompt: str | None = None) -> dict:
+def execute(case: dict, model: Model | None) -> dict:
     """Runs one case in a sealed world. model=None means the agent's own configured (live) model."""
     tool_calls: list[dict] = []
+    agents: list[Agent] = []
 
     def record(event: AfterToolCallEvent) -> None:
         if event.tool_use["name"] != ANSWER_TOOL:
@@ -71,27 +102,32 @@ def execute(case: dict, model: Model | None, *, system_prompt: str | None = None
                 "output": " ".join(c.get("text", "") for c in event.result["content"]),
             })
 
-    started = time.monotonic()
-    with tempfile.TemporaryDirectory(prefix="callismatic-evals-") as tmp:
-        with World(case, Path(tmp) / "data", allow_model_hosts=model is None) as world:
-            if model is None:
-                agent = callismatic.agent.build_agent()
-            else:
-                with patch.object(callismatic.agent, "get_model", lambda: model):
-                    agent = callismatic.agent.build_agent()
+    def build_recorded_agent() -> Agent:
+        agent = callismatic.agent.build_agent()
+        if not any(agent is known for known in agents):
             agent.callback_handler = lambda **_: None  # the default prints every token
             agent.add_hook(record, AfterToolCallEvent)
-            try:
-                result = _deliver(agent, case, world, Path(tmp) / "inbox")
-                answer, error = (result.triage.model_dump() if result.triage else None), result.error
-            except Exception as exc:  # noqa: BLE001 -- the WhatsApp path raises; one case must not end the run
-                answer, error = None, f"{type(exc).__name__}: {exc}"
-            usage = agent.event_loop_metrics.accumulated_usage
-            return {
-                "answer": answer, "error": error, "tool_calls": tool_calls, "effects": world.effects(),
-                "tokens": {"input": usage["inputTokens"], "output": usage["outputTokens"]},
-                "seconds": round(time.monotonic() - started, 2),
-            }
+            agents.append(agent)
+        return agent
+
+    started = time.monotonic()
+    with tempfile.TemporaryDirectory(prefix="callismatic-evals-") as tmp, ExitStack() as patches:
+        world = patches.enter_context(World(case, Path(tmp) / "data", allow_model_hosts=model is None))
+        for module in (callismatic.triage, callismatic.web):
+            patches.enter_context(patch.object(module, "build_agent", build_recorded_agent))
+        if model is not None:
+            patches.enter_context(patch.object(callismatic.agent, "get_model", lambda: model))
+        try:
+            result = _deliver(case, world, Path(tmp) / "inbox")
+            answer, error = (result.triage.model_dump() if result.triage else None), result.error
+        except Exception as exc:  # noqa: BLE001 -- the WhatsApp path raises; one case must not end the run
+            answer, error = None, f"{type(exc).__name__}: {exc}"
+        usage = [agent.event_loop_metrics.accumulated_usage for agent in agents]
+        return {
+            "answer": answer, "error": error, "tool_calls": tool_calls, "effects": world.effects(),
+            "tokens": {"input": sum(u["inputTokens"] for u in usage), "output": sum(u["outputTokens"] for u in usage)},
+            "seconds": round(time.monotonic() - started, 2),
+        }
 
 
 # ------------------------------------------------------------------ live runs
