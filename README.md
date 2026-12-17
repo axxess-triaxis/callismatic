@@ -285,6 +285,12 @@ flowchart LR
     L --> O[meeting_notes.py<br/>summarizes the real call transcript]
 ```
 
+## Agent evaluation
+
+[`evals/`](evals/README.md) tests the agent on 60 synthetic voicemails and 36 prompt-injection attacks. An
+offline gate runs on every pull request without a model. Scores for a real model need a manual live run,
+and the LLM judge still has to be checked against labels from two people; neither result exists yet.
+
 ## Data schema
 
 ### `CallTriage` — the one shape every triage decision is forced into

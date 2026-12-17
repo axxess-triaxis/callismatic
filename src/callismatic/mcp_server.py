@@ -58,15 +58,6 @@ mcp = MCPServer(
     ),
 )
 
-_agent = None
-
-
-def _get_agent():
-    global _agent
-    if _agent is None:
-        _agent = build_agent()
-    return _agent
-
 
 @mcp.tool()
 def get_weekly_digest(days: int = 7) -> str:
@@ -122,11 +113,11 @@ def triage_message(text: str, sender: str = "unknown") -> dict:
         text: the voicemail transcript or message text to triage.
         sender: the caller's phone number, if known.
     """
-    agent = _get_agent()
     # A fresh id per call: keyed on the sender, every later message from the same number
-    # would share one source id (and one STILL dedup key).
+    # would share one source id (and one STILL dedup key). A fresh agent too: a reused one
+    # would carry earlier senders' messages into this decision.
     result = triage_text_message(
-        agent, "sms", sender, f"mcp:{uuid.uuid4().hex}", text, place_callbacks=False, dry_run=True
+        build_agent(), "sms", sender, f"mcp:{uuid.uuid4().hex}", text, place_callbacks=False, dry_run=True
     )
     return {
         "category": result.triage.category if result.triage else None,

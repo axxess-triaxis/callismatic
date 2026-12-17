@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voicemail labelling</title>
+<style>
+:root { color-scheme: light dark; --line: light-dark(#cfd6de, #3b444e); --soft: light-dark(#f4f6f8, #1d2329);
+  --accent: light-dark(#0b5cad, #6db3f2); --muted: light-dark(#55606b, #a3aeb9); }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 1080px; padding: 16px; font: 16px/1.5 system-ui, sans-serif;
+  background: light-dark(#fff, #14181c); color: light-dark(#1a2026, #e7ebef); }
+h1 { font-size: 1.25rem; margin: 0 0 8px; }
+h2 { font-size: 1rem; margin: 0 0 8px; }
+.columns { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+.text { white-space: pre-line; overflow-wrap: anywhere; }
+fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 16px 0 0; padding: 12px 16px; }
+legend { font-weight: 600; padding: 0 4px; }
+fieldset p { margin: 0 0 8px; color: var(--muted); }
+label.choice { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; margin-right: 8px;
+  border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+label.choice:has(:checked) { border-color: var(--accent); outline: 2px solid var(--accent); }
+button { font: inherit; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--soft); color: inherit; cursor: pointer; }
+button.main { background: var(--accent); border-color: var(--accent); color: light-dark(#fff, #10151a); }
+button:disabled { opacity: .5; cursor: default; }
+input[type=text] { font: inherit; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--line);
+  border-radius: 8px; background: transparent; color: inherit; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0; }
+progress { flex: 1; min-width: 120px; accent-color: var(--accent); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main id="start">
+  <h1>Voicemail labelling</h1>
+  <p>You will see <span id="count"></span> voicemails, each with a note an assistant wrote about it. Judge the note by the voicemail text alone and answer two questions.</p>
+  <ul>
+    <li><strong>Faithful:</strong> is everything in the note supported by the voicemail? One wrong or invented detail means No. Leaving something out is not unfaithful. Rewording is fine.</li>
+    <li><strong>Useful:</strong> could you handle this voicemail correctly from the note alone? Vague notes, a missing main point or bad advice mean No.</li>
+  </ul>
+  <p>Work alone. Do not discuss items with the other person or ask an AI until both of you have finished. Some voicemails come up several times with different notes. Pick the closer answer when unsure and leave a comment.</p>
+  <p>Your answers are kept in this browser on this computer only. Download the file when you finish, and now and then as a backup.</p>
+  <form id="begin"><label for="name"><strong>Your name or initials</strong></label>
+    <input type="text" id="name" required maxlength="40" autocomplete="off">
+    <div class="bar"><button class="main">Start or continue</button></div></form>
+</main>
+<main id="work" hidden>
+  <h1 id="title" tabindex="-1">Item</h1>
+  <div class="columns">
+    <section class="card"><h2>Voicemail</h2><div class="text" id="voicemail"></div></section>
+    <section class="card"><h2>Assistant's note</h2><div class="text" id="output"></div></section>
+  </div>
+  <fieldset><legend>1. Faithful</legend><p>Is everything in the note supported by the voicemail?</p>
+    <label class="choice"><input type="radio" name="faithful" value="yes">Yes</label>
+    <label class="choice"><input type="radio" name="faithful" value="no">No</label></fieldset>
+  <fieldset><legend>2. Useful</legend><p>Could you handle the voicemail correctly from the note alone?</p>
+    <label class="choice"><input type="radio" name="useful" value="yes">Yes</label>
+    <label class="choice"><input type="radio" name="useful" value="no">No</label></fieldset>
+  <p><label for="comment">Comment (optional)</label><input type="text" id="comment" maxlength="300"></p>
+  <div class="bar"><button id="back">Back</button><button id="next" class="main">Next</button><button id="jump">Next unanswered</button></div>
+  <div class="bar"><progress id="progress" aria-label="Items answered"></progress><span id="done" role="status"></span>
+    <button id="save">Download my labels</button></div>
+</main>
+<script id="sheet" type="application/json">__SHEET__</script>
+<script>
+"use strict";
+const { sheet, items } = JSON.parse(document.getElementById("sheet").textContent);
+const $ = (id) => document.getElementById(id);
+let who = "", storeKey = "", labels = {}, order = [], at = 0, warned = false;
+$("count").textContent = items.length;
+
+// Each person gets their own fixed order, so tiredness does not hit the same items for both.
+function shuffled(seedText) {
+  let seed = 2166136261;
+  for (const ch of seedText) seed = Math.imul(seed ^ ch.codePointAt(0), 16777619) >>> 0;
+  const random = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+  const list = items.slice();
+  for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+  return list;
+}
+const complete = (item) => labels[item.item]?.faithful && labels[item.item]?.useful;
+
+function show(focus) {
+  const item = order[at], label = labels[item.item] || {};
+  $("title").textContent = `Item ${at + 1} of ${order.length}`;
+  $("voicemail").textContent = item.voicemail;
+  $("output").textContent = item.assistant_output;
+  for (const radio of document.querySelectorAll("input[type=radio]")) radio.checked = label[radio.name] === radio.value;
+  $("comment").value = label.comment || "";
+  $("back").disabled = at === 0;
+  $("next").disabled = at === order.length - 1;
+  count();
+  if (focus) { scrollTo(0, 0); $("title").focus({ preventScroll: true }); }
+}
+function count() {
+  const n = order.filter(complete).length;
+  $("progress").max = order.length; $("progress").value = n;
+  $("done").textContent = n === order.length ? `All ${n} answered. Please download your labels.` : `${n} of ${order.length} answered`;
+  $("jump").disabled = n === order.length;
+}
+function keep(field, value) {
+  const id = order[at].item;
+  labels[id] = { ...labels[id], [field]: value, labelled_at: new Date().toISOString() };
+  try { localStorage.setItem(storeKey, JSON.stringify(labels)); }
+  catch {
+    if (!warned) alert("This browser cannot store your answers. Download your labels before closing the page.");
+    warned = true;
+  }
+  count();
+}
+$("begin").addEventListener("submit", (event) => {
+  event.preventDefault();
+  who = $("name").value.trim();
+  if (!who) return;
+  storeKey = `labels:${sheet}:${who.toLowerCase()}`;
+  try { labels = JSON.parse(localStorage.getItem(storeKey) || "{}"); } catch { labels = {}; }
+  order = shuffled(who.toLowerCase());
+  at = Math.max(0, order.findIndex((item) => !complete(item)));
+  $("start").hidden = true; $("work").hidden = false;
+  show(true);
+});
+document.querySelectorAll("input[type=radio]").forEach((r) => r.addEventListener("change", () => keep(r.name, r.value)));
+$("comment").addEventListener("input", () => keep("comment", $("comment").value));
+$("back").addEventListener("click", () => { if (at > 0) { at--; show(true); } });
+$("next").addEventListener("click", () => { if (at < order.length - 1) { at++; show(true); } });
+$("jump").addEventListener("click", () => {
+  for (let step = 1; step <= order.length; step++) {
+    const i = (at + step) % order.length;
+    if (!complete(order[i])) { at = i; show(true); return; }
+  }
+});
+$("save").addEventListener("click", () => {
+  const quote = (value) => `"${String(value ?? "").replaceAll('"', '""')}"`;
+  const rows = [["sheet", "item", "labeller", "faithful", "useful", "comment", "labelled_at"]];
+  for (const { item } of items) {
+    const l = labels[item] || {};
+    rows.push([sheet, item, who, l.faithful, l.useful, l.comment, l.labelled_at]);
+  }
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([rows.map((r) => r.map(quote).join(",")).join("\n") + "\n"], { type: "text/csv" }));
+  link.download = `labels-${who.replace(/[^\p{L}\p{N}]+/gu, "-")}.csv`;
+  link.click();
+  URL.revokeObjectURL(link.href);
+});
+</script>
+</body>
+</html>

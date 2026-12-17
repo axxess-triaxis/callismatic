@@ -97,7 +97,7 @@ def test_triage_message_never_places_a_real_callback(tmp_path, monkeypatch):
     )
     fake_agent = MagicMock()
     fake_agent.return_value.structured_output = triage
-    monkeypatch.setattr(mcp_server, "_get_agent", lambda: fake_agent)
+    monkeypatch.setattr(mcp_server, "build_agent", lambda: fake_agent)
 
     fake_route_call = MagicMock(return_value={"status": "completed"})
     monkeypatch.setattr("callismatic.triage.route_call", fake_route_call)
@@ -123,7 +123,7 @@ def test_triage_message_is_a_dry_run(tmp_path, monkeypatch):
     )
     fake_agent = MagicMock()
     fake_agent.return_value.structured_output = triage
-    monkeypatch.setattr(mcp_server, "_get_agent", lambda: fake_agent)
+    monkeypatch.setattr(mcp_server, "build_agent", lambda: fake_agent)
     crm, still = MagicMock(), MagicMock()
     monkeypatch.setattr("callismatic.triage._sync_to_crm_if_configured", crm)
     monkeypatch.setattr("callismatic.triage._publish_to_still", still)
@@ -150,7 +150,7 @@ def test_triage_message_uses_a_fresh_message_id_per_call(monkeypatch):
         result.error = None
         return result
 
-    monkeypatch.setattr(mcp_server, "_get_agent", MagicMock)
+    monkeypatch.setattr(mcp_server, "build_agent", MagicMock)
     monkeypatch.setattr(mcp_server, "triage_text_message", fake_triage_text_message)
 
     mcp_server.triage_message(text="first", sender="+15550001111")

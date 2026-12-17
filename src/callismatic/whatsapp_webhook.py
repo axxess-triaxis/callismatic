@@ -44,15 +44,6 @@ load_dotenv()
 
 app = FastAPI(title="Callismatic WhatsApp webhook")
 
-_agent = None
-
-
-def _get_agent():
-    global _agent
-    if _agent is None:
-        _agent = build_agent()
-    return _agent
-
 
 def verify_signature(payload_bytes: bytes, signature_header: str | None, app_secret: str) -> bool:
     """Verifies Meta's X-Hub-Signature-256 header over the raw request body.
@@ -159,11 +150,11 @@ async def receive_webhook(request: Request, x_hub_signature_256: str | None = He
         raise HTTPException(status_code=403, detail="Invalid signature")
 
     payload = await request.json()
-    agent = _get_agent()
 
     for message in parse_incoming_messages(payload):
+        # A fresh agent per message: a reused one keeps every earlier sender's words in its conversation.
         triage_text_message(
-            agent,
+            build_agent(),
             "whatsapp",
             message["sender"],
             message["message_id"],
