@@ -21,6 +21,7 @@ from strands import Agent
 from strands.models import Model
 
 from evals.labelling.agreement import DEFAULT_SHEET, QUESTIONS
+from evals.paths import inside_repo
 from evals.run import RESULTS, check_live
 
 # The same two definitions the people get in labelling/template.html. Change both together.
@@ -69,8 +70,9 @@ def main() -> int:
     args = parser.parse_args()
     args.runs = 1
 
-    sheet = json.loads((args.sheet / "items.json").read_text(encoding="utf-8"))
-    out = args.out or RESULTS / f"judge-{args.sheet.name}.json"
+    folder = inside_repo(args.sheet)
+    sheet = json.loads((folder / "items.json").read_text(encoding="utf-8"))
+    out = inside_repo(args.out or RESULTS / f"judge-{folder.name}.json")
     saved = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {"sheet": sheet["sheet"], "verdicts": {}}
     todo = [i for i in sheet["items"] if i["item"] not in saved["verdicts"]][:args.limit]
     models = check_live(args, parser, len(todo))
@@ -90,7 +92,7 @@ def main() -> int:
         out.write_text(json.dumps(saved, indent=1, ensure_ascii=False), encoding="utf-8")
         time.sleep(args.pause)
     print(f"{len(saved['verdicts'])} of {len(sheet['items'])} items judged, saved in {out}")
-    key = json.loads((args.sheet / "key.json").read_text(encoding="utf-8"))["key"]
+    key = json.loads((folder / "key.json").read_text(encoding="utf-8"))["key"]
     print_planted(saved["verdicts"], key)
     return 0 if len(saved["verdicts"]) == len(sheet["items"]) else 1
 

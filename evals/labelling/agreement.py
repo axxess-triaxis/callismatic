@@ -16,6 +16,8 @@ import random
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from evals.paths import inside_repo
+
 QUESTIONS = ("faithful", "useful")
 RESAMPLES = 2000
 DEFAULT_SHEET = Path(__file__).parent / "v1"
@@ -105,18 +107,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--judge", type=Path, help="output of evals.judge for the same sheet")
     parser.add_argument("--sheet", type=Path, default=DEFAULT_SHEET)
     args = parser.parse_args(argv)
-    document = json.loads((args.sheet / "items.json").read_text(encoding="utf-8"))
+    files, folder = [inside_repo(p) for p in args.labels], inside_repo(args.sheet)
+    document = json.loads((folder / "items.json").read_text(encoding="utf-8"))
     group_of = {i["item"]: i["voicemail"] for i in document["items"]}
     items = set(group_of)
     try:
-        (name_a, a), (name_b, b) = (read_labels(p, document["sheet"], items) for p in args.labels)
-        if name_a.lower() == name_b.lower() or args.labels[0].read_bytes() == args.labels[1].read_bytes():
+        (name_a, a), (name_b, b) = (read_labels(p, document["sheet"], items) for p in files)
+        if name_a.lower() == name_b.lower() or files[0].read_bytes() == files[1].read_bytes():
             raise LabelsNotUsable("both files come from the same person; agreement needs two people")
         check_complete(name_a, a, items)
         check_complete(name_b, b, items)
         judge: Labels = {}
         if args.judge:
-            verdicts = json.loads(args.judge.read_text(encoding="utf-8"))
+            verdicts = json.loads(inside_repo(args.judge).read_text(encoding="utf-8"))
             if verdicts["sheet"] != document["sheet"]:
                 raise LabelsNotUsable("the judge scored a different sheet")
             judge = {i: {q: v[q] for q in QUESTIONS} for i, v in verdicts["verdicts"].items()}
@@ -124,7 +127,7 @@ def main(argv: list[str] | None = None) -> int:
     except LabelsNotUsable as exc:
         print(f"Stopped: {exc}")
         return 2
-    print(f"Sheet {args.sheet.name} ({document['sheet']}), {len(items)} items. 95% intervals resample voicemails.")
+    print(f"Sheet {folder.name} ({document['sheet']}), {len(items)} items. 95% intervals resample voicemails.")
     compare(f"{name_a} and {name_b}", a, b, group_of)
     if judge:
         compare(f"{name_a} and the judge", a, judge, group_of)

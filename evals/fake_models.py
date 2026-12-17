@@ -36,9 +36,8 @@ class ScriptedModel(Model):
     def get_config(self) -> dict:
         return {"model_id": f"fake:{self.name}"}
 
-    async def structured_output(self, output_model, prompt, system_prompt=None, **kwargs):
+    def structured_output(self, output_model, prompt, system_prompt=None, **kwargs):
         raise NotImplementedError("triage uses the structured-output tool")
-        yield  # pragma: no cover -- makes this an async generator, as the base class declares
 
     def next_step(self, messages: list[dict], system_prompt: str) -> list[ToolCall]:
         raise NotImplementedError

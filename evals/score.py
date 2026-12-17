@@ -163,7 +163,7 @@ def score_run(case: dict, run: dict) -> dict:
     actions = float(not unwanted and not missing)
     return {
         **tools,
-        "success": float(category and buying and needs != 0.0 and actions),
+        "success": float(bool(category and buying and actions and (needs is None or needs))),
         "category": category, "buying_intent": buying, "needs_decision": needs, "actions": actions, "mentions": mentions,
         "unwanted_actions": unwanted, "missing_actions": missing,
         "record_problems": score_records(case, run["effects"], answer),

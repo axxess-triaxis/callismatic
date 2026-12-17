@@ -119,16 +119,19 @@ check the error count before quoting a score.
    `python -m evals.labelling.build --out evals/labelling/v2 --results evals/results/<file>.json --real 100`.
    The sheet in [labelling/v1](labelling/v1) works today but contains hand-written answers, most with a
    planted problem. It tests the judge, not the agent.
-2. Send each person `label.html` and nothing else. It opens in a browser, offline. Nobody opens `key.json`
-   or `items.json`, and whoever built the sheet should not read either first.
+2. Building a sheet writes `label.html`. It is not committed; for v1, make it with
+   `python -m evals.labelling.build --page evals/labelling/v1`. Send each person that file and
+   nothing else. It opens in a browser, offline. Nobody opens `key.json` or `items.json`, and whoever built
+   the sheet should not read either first.
 3. Each person works alone, without AI help, answers all 200 items and downloads `labels-<name>.csv`.
    Use the same browser throughout, and download now and then as a backup. The file cannot be loaded back.
-4. Compare the two people, then add the judge:
+4. Put both files in `evals/labelling/` (git ignores them there; the tools refuse paths outside the
+   repository). Compare the two people, then add the judge:
 
 ```bash
-python -m evals.labelling.agreement labels-A.csv labels-B.csv
+python -m evals.labelling.agreement evals/labelling/labels-A.csv evals/labelling/labels-B.csv
 python -m evals.judge --sheet evals/labelling/v2 --pause 10 --confirm-live
-python -m evals.labelling.agreement labels-A.csv labels-B.csv --sheet evals/labelling/v2 --judge evals/results/judge-v2.json
+python -m evals.labelling.agreement evals/labelling/labels-A.csv evals/labelling/labels-B.csv --sheet evals/labelling/v2 --judge evals/results/judge-v2.json
 ```
 
 Add `--sheet` to the first command as well if you labelled v2. `sheet.csv` is the same sheet for a

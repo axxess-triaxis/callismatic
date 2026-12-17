@@ -2,9 +2,12 @@
 
 import csv
 import json
+import shutil
+from pathlib import Path
 
 import pytest
 
+from evals import paths
 from evals.dataset import load_tasks
 from evals.fake_models import ReferenceModel, ScriptedModel
 from evals.judge import judge_item
@@ -86,7 +89,7 @@ def test_committed_sheet_has_200_unlabelled_items_and_can_be_rebuilt(tmp_path):
     sheet = agreement.DEFAULT_SHEET
     items, key = build.build()
     build.write(tmp_path, items, key)
-    for name in ("items.json", "key.json", "label.html", "sheet.csv"):
+    for name in ("items.json", "key.json", "sheet.csv"):
         assert (tmp_path / name).read_text(encoding="utf-8") == (sheet / name).read_text(encoding="utf-8"), name
     with (sheet / "sheet.csv").open(encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
@@ -96,9 +99,26 @@ def test_committed_sheet_has_200_unlabelled_items_and_can_be_rebuilt(tmp_path):
     assert not any(number in r["voicemail"] for r in rows for number in heldout)
 
 
-def test_the_labelling_tool_does_not_give_the_answers_away():
-    page = (agreement.DEFAULT_SHEET / "label.html").read_text(encoding="utf-8")
+def test_the_labelling_tool_does_not_give_the_answers_away(tmp_path, monkeypatch):
+    monkeypatch.setattr(paths, "ROOT", str(tmp_path.resolve()))
+    folder = tmp_path / "sheet"
+    folder.mkdir()
+    (folder / "items.json").write_bytes((agreement.DEFAULT_SHEET / "items.json").read_bytes())
+    assert build.main(["--page", str(folder)]) == 0
+    page = (folder / "label.html").read_text(encoding="utf-8")
+    assert json.loads((folder / "items.json").read_text(encoding="utf-8"))["sheet"] in page
     assert not any(kind in page for kind in build.MIX if kind != "reference")
+
+
+def test_the_tools_stay_inside_the_repository(tmp_path):
+    inside = agreement.DEFAULT_SHEET / "sheet.csv"
+    assert paths.inside_repo(inside) == inside.resolve()
+    for outside in (tmp_path / "x.csv", agreement.DEFAULT_SHEET / "../../../../x.csv", Path(paths.ROOT + "-other/x.csv")):
+        with pytest.raises(SystemExit, match="outside"):
+            paths.inside_repo(outside)
+    with pytest.raises(SystemExit, match="outside"):
+        build.main(["--out", str(tmp_path / "new")])
+    assert not (tmp_path / "new").exists()
 
 
 def write_labels(path, name, answers, sheet):
@@ -110,8 +130,11 @@ def write_labels(path, name, answers, sheet):
     return str(path)
 
 
-def test_agreement_gives_no_figure_without_two_complete_people(tmp_path, capsys):
-    blank = str(agreement.DEFAULT_SHEET / "sheet.csv")
+def test_agreement_gives_no_figure_without_two_complete_people(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(paths, "ROOT", str(tmp_path.resolve()))
+    real = tmp_path / "real"
+    shutil.copytree(agreement.DEFAULT_SHEET, real)
+    blank = str(real / "sheet.csv")
     # Dummy items, not voicemails: this tests the file handling, and no label of the real sheet exists.
     dummy = [{"item": f"{i:03d}", "voicemail": f"dummy {i}", "assistant_output": "dummy"} for i in range(1, 5)]
     sheet = tmp_path / "dummy"
@@ -129,7 +152,7 @@ def test_agreement_gives_no_figure_without_two_complete_people(tmp_path, capsys)
         "typo": [a, write_labels(tmp_path / "t.csv", "E", {**full, "001": "maybe"}, "dummy")],
     }
     for why, files in bad.items():
-        where = [] if why == "blank sheet" else ["--sheet", str(sheet)]
+        where = ["--sheet", str(real if why == "blank sheet" else sheet)]
         assert agreement.main([*files, *where]) == 2, why
         out = capsys.readouterr().out
         assert out.startswith("Stopped:") and "kappa" not in out, why

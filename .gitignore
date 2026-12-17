@@ -9,6 +9,7 @@ outputs/*.png
 *.egg-info/
 .pytest_cache/
 
-# Agent evaluation output (evals/run.py, evals/judge.py) and people's label files
+# Agent evaluation output (evals/run.py, evals/judge.py), the generated labelling page and people's label files
 evals/results/
+evals/labelling/**/label.html
 evals/labelling/**/labels-*.csv

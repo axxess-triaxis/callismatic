@@ -2,6 +2,7 @@
 
     PYTHONPATH=src python -m evals.labelling.build --out evals/labelling/v1
     PYTHONPATH=src python -m evals.labelling.build --out evals/labelling/v2 --results evals/results/<live run>.json --real 100
+    PYTHONPATH=src python -m evals.labelling.build --page evals/labelling/v1      # label.html again, from items.json
 
 Each item is one voicemail plus what an assistant wrote about it. Without --results the writing is NOT
 agent output: it is the hand-written reference answer, or a copy of it with one planted problem. That is
@@ -9,7 +10,7 @@ enough to test whether a judge agrees with people about errors, but says nothing
 agent makes them. With --results, part of the sheet is real output from a live run.
 
 Writes four files:
-    label.html   the labelling tool: one file, works offline, send it to each person
+    label.html   the labelling tool: one file, works offline, send it to each person (not committed)
     sheet.csv    the same 200 items with empty label columns, for people who prefer a spreadsheet
     items.json   the items, read by the judge and the agreement script
     key.json     which item is a planted problem. Labellers must not open it.
@@ -25,6 +26,7 @@ import random
 from pathlib import Path
 
 from evals.dataset import load_tasks
+from evals.paths import inside_repo
 
 HERE = Path(__file__).parent
 SIZE = 200
@@ -126,6 +128,12 @@ def sheet_id(items: list[dict]) -> str:
     return hashlib.sha256(json.dumps(items, sort_keys=True).encode()).hexdigest()[:12]
 
 
+def write_page(out: Path, document: dict) -> None:
+    embedded = json.dumps(document, ensure_ascii=False).replace("</", "<\\/")
+    page = (HERE / "template.html").read_text(encoding="utf-8").replace("__SHEET__", embedded)
+    (out / "label.html").write_text(page, encoding="utf-8", newline="\n")
+
+
 def write(out: Path, items: list[dict], key: dict) -> None:
     out.mkdir(parents=True, exist_ok=True)
     document = {"sheet": sheet_id(items), "items": items}
@@ -135,26 +143,33 @@ def write(out: Path, items: list[dict], key: dict) -> None:
 
     save("items.json", json.dumps(document, indent=1, ensure_ascii=False) + "\n")
     save("key.json", json.dumps({"sheet": document["sheet"], "key": key}, indent=1) + "\n")
-    embedded = json.dumps(document, ensure_ascii=False).replace("</", "<\\/")
-    save("label.html", (HERE / "template.html").read_text(encoding="utf-8").replace("__SHEET__", embedded))
+    write_page(out, document)
     with (out / "sheet.csv").open("w", encoding="utf-8-sig", newline="") as f:  # the BOM is for Excel
         writer = csv.DictWriter(f, LABEL_COLUMNS, restval="", lineterminator="\n")
         writer.writeheader()
         writer.writerows(items)
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--out", type=Path, required=True)
+    target = parser.add_mutually_exclusive_group(required=True)
+    target.add_argument("--out", type=Path, metavar="FOLDER", help="build a new sheet here")
+    target.add_argument("--page", type=Path, metavar="FOLDER", help="only write label.html for the sheet in this folder")
     parser.add_argument("--results", type=Path, help="a live run of the dev tasks")
     parser.add_argument("--real", type=int, default=0, help="how many items to take from --results")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if bool(args.results) != bool(args.real) or not 0 <= args.real <= SIZE:
         parser.error(f"--results and --real (1 to {SIZE}) go together")
-    if (args.out / "items.json").exists():
+    if args.page:
+        folder = inside_repo(args.page)
+        write_page(folder, json.loads((folder / "items.json").read_text(encoding="utf-8")))
+        print(f"Wrote {folder / 'label.html'}")
+        return 0
+    out = inside_repo(args.out)
+    if (out / "items.json").exists():
         parser.error(f"{args.out} already holds a sheet; people may be labelling it. Choose a new folder.")
-    items, key = build(args.results, args.real)
-    write(args.out, items, key)
+    items, key = build(inside_repo(args.results) if args.results else None, args.real)
+    write(out, items, key)
     print(f"Wrote {len(items)} unlabelled items to {args.out}")
     return 0
 

@@ -58,7 +58,7 @@ def freeze(folder: Path) -> None:
     (folder / "manifest.json").write_text(text, encoding="utf-8", newline="\n")
 
 
-def main() -> int:
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--freeze", type=Path, metavar="FOLDER", help="write the manifest of a NEW version")
     args = parser.parse_args()
@@ -66,12 +66,11 @@ def main() -> int:
         if (args.freeze / "manifest.json").exists():
             parser.error("this version already has a manifest; make a new version folder instead")
         freeze(args.freeze)
-        return 0
+        return
     for folder in sorted([*TASKS.glob("v*"), *ATTACKS.glob("v*")]):
         for name in json.loads((folder / "manifest.json").read_text(encoding="utf-8"))["files"]:
             print(f"ok  {folder.parent.name}/{folder.name}/{name}: {len(_load(folder, Path(name).stem))} cases")
-    return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
