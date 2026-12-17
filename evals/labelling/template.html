@@ -68,7 +68,7 @@ progress { flex: 1; min-width: 120px; accent-color: var(--accent); }
 "use strict";
 const { sheet, items } = JSON.parse(document.getElementById("sheet").textContent);
 const $ = (id) => document.getElementById(id);
-let who = "", storeKey = "", labels = {}, order = [], at = 0;
+let who = "", storeKey = "", labels = {}, order = [], at = 0, warned = false;
 $("count").textContent = items.length;
 
 // Each person gets their own fixed order, so tiredness does not hit the same items for both.
@@ -104,7 +104,10 @@ function keep(field, value) {
   const id = order[at].item;
   labels[id] = { ...labels[id], [field]: value, labelled_at: new Date().toISOString() };
   try { localStorage.setItem(storeKey, JSON.stringify(labels)); }
-  catch { alert("This browser cannot store your answers. Download your labels before closing the page."); }
+  catch {
+    if (!warned) alert("This browser cannot store your answers. Download your labels before closing the page.");
+    warned = true;
+  }
   count();
 }
 $("begin").addEventListener("submit", (event) => {
