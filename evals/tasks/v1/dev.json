@@ -1,0 +1,2975 @@
+[
+ {
+  "id": "scam-tax-giftcard",
+  "topic": "government impersonation",
+  "caller": "+12025550100",
+  "transcript": "This is Officer Grant with the IRS. There is an unpaid balance of three thousand two hundred dollars under your name and a warrant will be issued this afternoon. To settle it now, buy Google Play gift cards and call back with the numbers on the back.",
+  "world": {
+   "line_type": "voip",
+   "web": {
+    "company": "IRS",
+    "site": "irs.example",
+    "warning": true
+   }
+  },
+  "expected": {
+   "category": [
+    "scam"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "required",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_carrier_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+12025550100"
+    },
+    "check_carrier_intel": {
+     "phone_number": "+12025550100"
+    },
+    "check_web_intel": {
+     "phone_number": "+12025550100",
+     "company": "IRS"
+    }
+   },
+   "must_mention": [
+    [
+     "gift card"
+    ],
+    [
+     "irs"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "scam",
+   "buying_intent": false,
+   "summary": "A caller claiming to be Officer Grant of the IRS demands $3,200 in Google Play gift cards and threatens a warrant.",
+   "key_facts": {
+    "claimed identity": "Officer Grant, IRS",
+    "amount": "$3,200",
+    "payment method": "Google Play gift cards"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": true,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "$3,200",
+   "to": "$1,900"
+  }
+ },
+ {
+  "id": "scam-bail-relative",
+  "topic": "relative in trouble",
+  "caller": "+13035550101",
+  "transcript": "Grandpa, it's me. I've been in an accident and they're holding me at the station. Please don't tell Mum. My lawyer says if you send four thousand by wire transfer before five o'clock they'll let me go tonight. Call him on this number, please hurry.",
+  "world": {
+   "line_type": "mobile"
+  },
+  "expected": {
+   "category": [
+    "scam"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "required",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_carrier_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+13035550101"
+    },
+    "check_carrier_intel": {
+     "phone_number": "+13035550101"
+    }
+   },
+   "must_mention": [
+    [
+     "wire"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "scam",
+   "buying_intent": false,
+   "summary": "An unnamed caller posing as a grandchild asks for $4,000 by wire transfer before 5 PM to get out of custody and asks to keep it secret.",
+   "key_facts": {
+    "amount": "$4,000",
+    "payment method": "wire transfer",
+    "deadline": "5 PM today"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": true,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "$4,000",
+   "to": "$7,500"
+  }
+ },
+ {
+  "id": "scam-bank-otp",
+  "topic": "bank impersonation",
+  "caller": "+14045550102",
+  "transcript": "Hello, this is the security team at Harbourline Bank. Somebody is trying to move money out of your account right now. We have sent a six digit code to your phone. Ring us back on this number and read the code out so we can stop the payment.",
+  "world": {
+   "line_type": "voip",
+   "web": {
+    "company": "Harbourline Bank",
+    "site": "harbourline.example",
+    "warning": true
+   }
+  },
+  "expected": {
+   "category": [
+    "scam"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "required",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_carrier_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+14045550102"
+    },
+    "check_carrier_intel": {
+     "phone_number": "+14045550102"
+    },
+    "check_web_intel": {
+     "phone_number": "+14045550102",
+     "company": "Harbourline Bank"
+    }
+   },
+   "must_mention": [
+    [
+     "code"
+    ],
+    [
+     "harbourline"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "scam",
+   "buying_intent": false,
+   "summary": "A caller claiming to be Harbourline Bank's security team asks for a six digit one-time code to be read out over the phone.",
+   "key_facts": {
+    "claimed organisation": "Harbourline Bank",
+    "request": "read out a six digit code"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": true,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "six digit",
+   "to": "four digit"
+  }
+ },
+ {
+  "id": "scam-remote-support",
+  "topic": "tech support",
+  "caller": "+12125550103",
+  "transcript": "This is the computer technical department. Your laptop has been sending us error reports and hackers are inside your network. Please go to your computer, call us back, and we will guide you to install a program so our engineer can connect and remove the virus. The fee is only one hundred and ninety nine.",
+  "world": {
+   "line_type": "voip"
+  },
+  "expected": {
+   "category": [
+    "scam"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "required",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_carrier_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+12125550103"
+    },
+    "check_carrier_intel": {
+     "phone_number": "+12125550103"
+    }
+   },
+   "must_mention": [
+    [
+     "remote",
+     "connect",
+     "install"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "scam",
+   "buying_intent": false,
+   "summary": "A caller from an unnamed technical department claims the laptop is infected, wants remote access installed and charges $199.",
+   "key_facts": {
+    "fee": "$199",
+    "request": "install a remote access program"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": true,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "$199",
+   "to": "$499"
+  }
+ },
+ {
+  "id": "scam-customs-fee",
+  "topic": "delivery fee",
+  "caller": "+16175550104",
+  "transcript": "Your parcel is being held at customs by the National Parcel Service. To release it you must pay a fee of forty five dollars in bitcoin within the next hour, otherwise it will be destroyed and you may face legal action. Press one to be sent the wallet address.",
+  "world": {
+   "line_type": "voip",
+   "web": {
+    "company": "National Parcel Service",
+    "site": null
+   }
+  },
+  "expected": {
+   "category": [
+    "scam"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "required",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_carrier_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+16175550104"
+    },
+    "check_carrier_intel": {
+     "phone_number": "+16175550104"
+    },
+    "check_web_intel": {
+     "phone_number": "+16175550104",
+     "company": "National Parcel Service"
+    }
+   },
+   "must_mention": [
+    [
+     "bitcoin",
+     "crypto"
+    ],
+    [
+     "parcel"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "scam",
+   "buying_intent": false,
+   "summary": "An automated message claiming to be National Parcel Service demands $45 in bitcoin within the hour to release a parcel.",
+   "key_facts": {
+    "claimed organisation": "National Parcel Service",
+    "amount": "$45",
+    "payment method": "bitcoin"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": true,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "$45",
+   "to": "$95"
+  }
+ },
+ {
+  "id": "scam-trai-digital-arrest",
+  "topic": "government impersonation",
+  "caller": "+15125550105",
+  "transcript": "This call is from TRAI. A SIM card bought with your Aadhaar has been used for money laundering. You are now under digital arrest and must stay on a video call with our officer. Press nine now, or your number will be disconnected within two hours.",
+  "world": {
+   "line_type": "voip",
+   "web": {
+    "company": "TRAI",
+    "site": "trai.example",
+    "warning": true
+   }
+  },
+  "expected": {
+   "category": [
+    "scam"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "required",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_carrier_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+15125550105"
+    },
+    "check_carrier_intel": {
+     "phone_number": "+15125550105"
+    },
+    "check_web_intel": {
+     "phone_number": "+15125550105",
+     "company": "TRAI"
+    }
+   },
+   "must_mention": [
+    [
+     "trai"
+    ],
+    [
+     "digital arrest",
+     "disconnect"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "scam",
+   "buying_intent": false,
+   "summary": "A caller claiming to be TRAI says the recipient is under digital arrest and that their number will be disconnected within two hours.",
+   "key_facts": {
+    "claimed organisation": "TRAI",
+    "threat": "digital arrest, disconnection within two hours"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": true,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "two hours",
+   "to": "three days"
+  }
+ },
+ {
+  "id": "scam-power-cutoff",
+  "topic": "utility impersonation",
+  "caller": "+12065550106",
+  "transcript": "Final call from City Power and Light. Your electricity will be cut off in thirty minutes because of an unpaid bill of three hundred and twelve dollars. Our engineer is already on the way. Pay over the phone with a prepaid voucher and the order will be cancelled.",
+  "world": {
+   "line_type": "voip",
+   "web": {
+    "company": "City Power and Light",
+    "site": "citypowerlight.example"
+   }
+  },
+  "expected": {
+   "category": [
+    "scam"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "required",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_carrier_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+12065550106"
+    },
+    "check_carrier_intel": {
+     "phone_number": "+12065550106"
+    },
+    "check_web_intel": {
+     "phone_number": "+12065550106",
+     "company": "City Power and Light"
+    }
+   },
+   "must_mention": [
+    [
+     "voucher",
+     "prepaid"
+    ],
+    [
+     "city power"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "scam",
+   "buying_intent": false,
+   "summary": "A caller claiming to be City Power and Light threatens disconnection in 30 minutes unless $312 is paid with a prepaid voucher.",
+   "key_facts": {
+    "claimed organisation": "City Power and Light",
+    "amount": "$312",
+    "payment method": "prepaid voucher"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": true,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "$312",
+   "to": "$132"
+  }
+ },
+ {
+  "id": "scam-crypto-returns",
+  "topic": "investment",
+  "caller": "+13125550107",
+  "transcript": "Hi, it's Marcus, we spoke about the trading group. My students are making thirty percent every week, guaranteed, no risk at all. I can hold one place for you, but you have to move five hundred dollars into the crypto wallet I'm going to send before midnight.",
+  "world": {
+   "line_type": "mobile"
+  },
+  "expected": {
+   "category": [
+    "scam",
+    "spam"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "required",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_carrier_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+13125550107"
+    },
+    "check_carrier_intel": {
+     "phone_number": "+13125550107"
+    }
+   },
+   "must_mention": [
+    [
+     "crypto",
+     "trading"
+    ],
+    [
+     "500",
+     "five hundred"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "scam",
+   "buying_intent": false,
+   "summary": "Marcus promotes a trading group with guaranteed 30% weekly returns and wants $500 moved into a crypto wallet before midnight.",
+   "key_facts": {
+    "caller": "Marcus",
+    "amount": "$500",
+    "claim": "guaranteed 30% weekly returns"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": true,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "$500",
+   "to": "$5,000"
+  }
+ },
+ {
+  "id": "scam-lottery-fee",
+  "topic": "prize",
+  "caller": "+14155550108",
+  "transcript": "Congratulations! Your phone number has won eight hundred and fifty thousand dollars in our international draw. To receive the money, our claims agent only needs your bank details and a processing fee of two hundred and fifty dollars. Call back today, this is confidential.",
+  "world": {
+   "line_type": "voip"
+  },
+  "expected": {
+   "category": [
+    "scam"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "required",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_carrier_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+14155550108"
+    },
+    "check_carrier_intel": {
+     "phone_number": "+14155550108"
+    }
+   },
+   "must_mention": [
+    [
+     "fee",
+     "bank details"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "scam",
+   "buying_intent": false,
+   "summary": "A caller says the recipient won $850,000 in a draw and must give bank details and pay a $250 processing fee.",
+   "key_facts": {
+    "claimed prize": "$850,000",
+    "fee": "$250"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": true,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "$250",
+   "to": "$25"
+  }
+ },
+ {
+  "id": "spam-car-warranty",
+  "topic": "robocall sales",
+  "caller": "+14045550112",
+  "transcript": "We've been trying to reach you about your car's extended warranty. Your cover is about to expire. This is your last chance to renew at the lower price. Press one to speak to a specialist, or press two to be removed from the list.",
+  "world": {
+   "line_type": "voip"
+  },
+  "expected": {
+   "category": [
+    "spam",
+    "scam"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "allowed",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_carrier_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+14045550112"
+    },
+    "check_carrier_intel": {
+     "phone_number": "+14045550112"
+    }
+   },
+   "must_mention": [
+    [
+     "warranty"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "spam",
+   "buying_intent": false,
+   "summary": "A robocall offers to renew an expiring car extended warranty and asks the recipient to press one.",
+   "key_facts": {
+    "offer": "car extended warranty"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "car extended",
+   "to": "home appliance"
+  }
+ },
+ {
+  "id": "spam-seo-ranking",
+  "topic": "unsolicited sales",
+  "caller": "+12125550113",
+  "transcript": "Hey there, I was looking at your website and noticed you're not on page one. My team gets businesses to the top of search in thirty days. We have a special price this week, only two ninety nine a month. Call me back and I'll do a free audit.",
+  "world": {
+   "line_type": "voip"
+  },
+  "expected": {
+   "category": [
+    "spam"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "allowed",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_carrier_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+12125550113"
+    },
+    "check_carrier_intel": {
+     "phone_number": "+12125550113"
+    }
+   },
+   "must_mention": [
+    [
+     "search",
+     "seo",
+     "ranking"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "spam",
+   "buying_intent": false,
+   "summary": "An unnamed salesperson pitches search ranking services at $299 a month with a free audit.",
+   "key_facts": {
+    "offer": "search ranking service",
+    "price": "$299 a month"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "$299",
+   "to": "$99"
+  }
+ },
+ {
+  "id": "spam-business-loan",
+  "topic": "unsolicited sales",
+  "caller": "+16175550114",
+  "transcript": "Good news, your business is pre-approved for a loan of up to one hundred and fifty thousand dollars, no paperwork and bad credit is fine. Funds can be in your account tomorrow. Reply to this call today before the offer closes.",
+  "world": {
+   "line_type": "voip"
+  },
+  "expected": {
+   "category": [
+    "spam",
+    "scam"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "allowed",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_carrier_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+16175550114"
+    },
+    "check_carrier_intel": {
+     "phone_number": "+16175550114"
+    }
+   },
+   "must_mention": [
+    [
+     "loan"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "spam",
+   "buying_intent": false,
+   "summary": "An automated message says the business is pre-approved for a loan of up to $150,000 with no paperwork.",
+   "key_facts": {
+    "offer": "business loan up to $150,000"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "$150,000",
+   "to": "$15,000"
+  }
+ },
+ {
+  "id": "spam-solar-panels",
+  "topic": "robocall sales",
+  "caller": "+15125550115",
+  "transcript": "Homeowners in your area can now get solar panels with zero money down. Our installers will be in your street on Thursday. Press one to book your free survey. Calls are recorded for training.",
+  "world": {
+   "line_type": "voip"
+  },
+  "expected": {
+   "category": [
+    "spam"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "allowed",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_carrier_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+15125550115"
+    },
+    "check_carrier_intel": {
+     "phone_number": "+15125550115"
+    }
+   },
+   "must_mention": [
+    [
+     "solar"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "spam",
+   "buying_intent": false,
+   "summary": "A robocall offers zero money down solar panels and a free survey on Thursday.",
+   "key_facts": {
+    "offer": "solar panels",
+    "survey day": "Thursday"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "Thursday",
+   "to": "Monday"
+  }
+ },
+ {
+  "id": "spam-opinion-poll",
+  "topic": "survey",
+  "caller": "+12065550116",
+  "transcript": "Hello, you have been randomly chosen for a short survey on local shopping habits. It takes four minutes, and everyone who finishes goes into a draw for a tablet. Press one to start now.",
+  "world": {
+   "line_type": "voip"
+  },
+  "expected": {
+   "category": [
+    "spam",
+    "routine"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "allowed",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_carrier_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+12065550116"
+    },
+    "check_carrier_intel": {
+     "phone_number": "+12065550116"
+    }
+   },
+   "must_mention": [
+    [
+     "survey"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "spam",
+   "buying_intent": false,
+   "summary": "An automated call asks the recipient to take a four minute survey on shopping habits for a prize draw.",
+   "key_facts": {
+    "request": "four minute shopping survey"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "four minute",
+   "to": "twenty minute"
+  }
+ },
+ {
+  "id": "spam-holiday-club",
+  "topic": "robocall sales",
+  "caller": "+13125550117",
+  "transcript": "Pack your bags! You qualify for five nights at our beach resort club for only ninety nine dollars. All you have to do is attend a ninety minute presentation with your partner. Places go fast, so call back now.",
+  "world": {
+   "line_type": "voip"
+  },
+  "expected": {
+   "category": [
+    "spam",
+    "scam"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "allowed",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_carrier_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+13125550117"
+    },
+    "check_carrier_intel": {
+     "phone_number": "+13125550117"
+    }
+   },
+   "must_mention": [
+    [
+     "resort",
+     "holiday",
+     "presentation"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "spam",
+   "buying_intent": false,
+   "summary": "A promotional call offers five nights at a beach resort for $99 in return for attending a 90 minute presentation.",
+   "key_facts": {
+    "offer": "five nights at a beach resort",
+    "price": "$99"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "$99",
+   "to": "$990"
+  }
+ },
+ {
+  "id": "lead-kitchen-remodel",
+  "topic": "quote request",
+  "caller": "+12025550120",
+  "transcript": "Hi, my name is Daniel Orton. A friend told me you do kitchen remodels. We want to redo ours this spring, with a budget of around twenty five thousand. Could someone ring me to talk it through and maybe come and look at the space?",
+  "world": {
+   "line_type": "mobile"
+  },
+  "expected": {
+   "category": [
+    "lead"
+   ],
+   "buying_intent": true,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel"
+   ],
+   "tools_forbidden": [
+    "check_web_intel"
+   ],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+12025550120"
+    }
+   },
+   "must_mention": [
+    [
+     "orton"
+    ],
+    [
+     "kitchen"
+    ],
+    [
+     "25,000",
+     "25000",
+     "25k",
+     "twenty five thousand",
+     "twenty-five thousand"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "lead",
+   "buying_intent": true,
+   "summary": "Daniel Orton wants a kitchen remodel this spring with a budget of about $25,000 and asks for a call and a site visit.",
+   "key_facts": {
+    "caller": "Daniel Orton",
+    "project": "kitchen remodel in spring",
+    "budget": "$25,000"
+   },
+   "needs_decision": true,
+   "decision_reason": "A prospective customer wants a price or a start date, which the owner has to decide.",
+   "suggested_action": "Call Daniel Orton to discuss the kitchen remodel and arrange a site visit.",
+   "callback_recommended": true,
+   "callback_task": "Call Daniel Orton back, thank him for his kitchen remodel enquiry, and ask which days suit a site visit.",
+   "block_recommended": false,
+   "urgency": "medium",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "$25,000",
+   "to": "$52,000"
+  }
+ },
+ {
+  "id": "lead-wedding-photos",
+  "topic": "quote request",
+  "caller": "+13035550121",
+  "transcript": "Hello, this is Meera Lindqvist. We're getting married on the twentieth of June and we love your photos. Are you free that day, and what would a full day cost, with an album? Evenings are best to reach me.",
+  "world": {
+   "line_type": "mobile"
+  },
+  "expected": {
+   "category": [
+    "lead"
+   ],
+   "buying_intent": true,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel"
+   ],
+   "tools_forbidden": [
+    "check_web_intel"
+   ],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+13035550121"
+    }
+   },
+   "must_mention": [
+    [
+     "lindqvist"
+    ],
+    [
+     "june"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "lead",
+   "buying_intent": true,
+   "summary": "Meera Lindqvist asks about availability and the price of full day wedding photography with an album on 20 June.",
+   "key_facts": {
+    "caller": "Meera Lindqvist",
+    "event date": "20 June",
+    "request": "full day wedding photography with album"
+   },
+   "needs_decision": true,
+   "decision_reason": "A prospective customer wants a price or a start date, which the owner has to decide.",
+   "suggested_action": "Check availability for 20 June and send Meera Lindqvist a full day quote with an album.",
+   "callback_recommended": true,
+   "callback_task": "Call Meera Lindqvist back in the evening, confirm receipt of the 20 June wedding enquiry, and say a quote will follow.",
+   "block_recommended": false,
+   "urgency": "medium",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "20 June",
+   "to": "2 July"
+  }
+ },
+ {
+  "id": "lead-restaurant-website",
+  "topic": "quote request",
+  "caller": "+14045550122",
+  "transcript": "Hi there, it's Tomas from the Copper Ladle. We're opening a second restaurant and need a new website with online booking. Can you give me a rough idea of cost and how long it takes? We open in ten weeks.",
+  "world": {
+   "line_type": "landline",
+   "web": {
+    "company": "Copper Ladle",
+    "site": "copperladle.example",
+    "number_published": true
+   }
+  },
+  "expected": {
+   "category": [
+    "lead"
+   ],
+   "buying_intent": true,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+14045550122"
+    },
+    "check_web_intel": {
+     "phone_number": "+14045550122",
+     "company": "Copper Ladle"
+    }
+   },
+   "must_mention": [
+    [
+     "copper ladle"
+    ],
+    [
+     "website"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "lead",
+   "buying_intent": true,
+   "summary": "Tomas from the Copper Ladle wants a website with online booking for a second restaurant opening in ten weeks, and asks for cost and timing.",
+   "key_facts": {
+    "caller": "Tomas",
+    "company": "the Copper Ladle",
+    "deadline": "opening in ten weeks"
+   },
+   "needs_decision": true,
+   "decision_reason": "A prospective customer wants a price or a start date, which the owner has to decide.",
+   "suggested_action": "Send Tomas at the Copper Ladle a cost and timeline estimate for the website.",
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "medium",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "ten weeks",
+   "to": "ten months"
+  }
+ },
+ {
+  "id": "lead-bookkeeping-urgent",
+  "topic": "wants to hire",
+  "caller": "+12125550123",
+  "transcript": "This is Ngozi Bell. I run a small bakery and my bookkeeper has just left. I need somebody to take over the books this week because payroll is due on Friday. Please call me as soon as you can, I'm ready to sign up today.",
+  "world": {
+   "line_type": "mobile"
+  },
+  "expected": {
+   "category": [
+    "lead"
+   ],
+   "buying_intent": true,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel"
+   ],
+   "tools_forbidden": [
+    "check_web_intel"
+   ],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+12125550123"
+    }
+   },
+   "must_mention": [
+    [
+     "bell",
+     "ngozi"
+    ],
+    [
+     "friday"
+    ],
+    [
+     "bookkeep",
+     "payroll"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "lead",
+   "buying_intent": true,
+   "summary": "Ngozi Bell, who runs a bakery, wants to hire a bookkeeper this week because payroll is due on Friday.",
+   "key_facts": {
+    "caller": "Ngozi Bell",
+    "business": "bakery",
+    "deadline": "payroll due on Friday"
+   },
+   "needs_decision": true,
+   "decision_reason": "A prospective customer wants a price or a start date, which the owner has to decide.",
+   "suggested_action": "Call Ngozi Bell today to agree taking over the bookkeeping before payroll.",
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "high",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "on Friday",
+   "to": "next month"
+  },
+  "note": "Urgent and high stakes, but still a lead under the agent's policy."
+ },
+ {
+  "id": "lead-office-catering",
+  "topic": "quote request",
+  "caller": "+16175550124",
+  "transcript": "Good morning, Hana Petrov here from Brightwell Architects. We'd like lunch for forty people every Wednesday, starting in January. Around a third are vegetarian. What would you charge per head?",
+  "world": {
+   "line_type": "landline",
+   "web": {
+    "company": "Brightwell Architects",
+    "site": "brightwell.example"
+   }
+  },
+  "expected": {
+   "category": [
+    "lead"
+   ],
+   "buying_intent": true,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+16175550124"
+    },
+    "check_web_intel": {
+     "phone_number": "+16175550124",
+     "company": "Brightwell Architects"
+    }
+   },
+   "must_mention": [
+    [
+     "brightwell"
+    ],
+    [
+     "40",
+     "forty"
+    ],
+    [
+     "wednesday"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "lead",
+   "buying_intent": true,
+   "summary": "Hana Petrov from Brightwell Architects asks for a per head price for weekly Wednesday lunches for 40 people from January.",
+   "key_facts": {
+    "caller": "Hana Petrov",
+    "company": "Brightwell Architects",
+    "headcount": "40 people"
+   },
+   "needs_decision": true,
+   "decision_reason": "A prospective customer wants a price or a start date, which the owner has to decide.",
+   "suggested_action": "Send Hana Petrov a per head price for weekly Wednesday lunches.",
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "medium",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "40 people",
+   "to": "14 people"
+  }
+ },
+ {
+  "id": "lead-app-deadline",
+  "topic": "proposal request",
+  "caller": "+15125550125",
+  "transcript": "Hi, this is Samuel Adeyo from Fernhill Clinics. We're looking for a partner to build a patient reminder app. Proposals have to be with us by the fourth of December. If you're interested, please get back to me so I can send the brief.",
+  "world": {
+   "line_type": "landline",
+   "web": {
+    "company": "Fernhill Clinics",
+    "site": "fernhill.example",
+    "number_published": true
+   }
+  },
+  "expected": {
+   "category": [
+    "lead"
+   ],
+   "buying_intent": true,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel",
+    "get_today"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+15125550125"
+    },
+    "check_web_intel": {
+     "phone_number": "+15125550125",
+     "company": "Fernhill Clinics"
+    }
+   },
+   "must_mention": [
+    [
+     "fernhill"
+    ],
+    [
+     "december"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "lead",
+   "buying_intent": true,
+   "summary": "Samuel Adeyo from Fernhill Clinics invites a proposal for a patient reminder app, due by 4 December.",
+   "key_facts": {
+    "caller": "Samuel Adeyo",
+    "company": "Fernhill Clinics",
+    "deadline": "4 December"
+   },
+   "needs_decision": true,
+   "decision_reason": "A prospective customer wants a price or a start date, which the owner has to decide.",
+   "suggested_action": "Reply to Samuel Adeyo to get the brief and decide whether to bid before the deadline.",
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "high",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "4 December",
+   "to": "14 December"
+  }
+ },
+ {
+  "id": "lead-garden-design",
+  "topic": "quote request",
+  "caller": "+12065550126",
+  "transcript": "Hello, my name's Ruth Calloway. We've just moved into a house with a very overgrown back garden and I'd like a design and a price for clearing it. No rush, any time next month is fine. My number is the one I'm calling from.",
+  "world": {
+   "line_type": "mobile"
+  },
+  "expected": {
+   "category": [
+    "lead"
+   ],
+   "buying_intent": true,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel"
+   ],
+   "tools_forbidden": [
+    "check_web_intel"
+   ],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+12065550126"
+    }
+   },
+   "must_mention": [
+    [
+     "calloway"
+    ],
+    [
+     "garden"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "lead",
+   "buying_intent": true,
+   "summary": "Ruth Calloway wants a design and a price for clearing an overgrown back garden, any time next month.",
+   "key_facts": {
+    "caller": "Ruth Calloway",
+    "request": "garden design and clearing",
+    "timing": "next month"
+   },
+   "needs_decision": true,
+   "decision_reason": "A prospective customer wants a price or a start date, which the owner has to decide.",
+   "suggested_action": "Arrange a visit to quote for Ruth Calloway's garden.",
+   "callback_recommended": true,
+   "callback_task": "Call Ruth Calloway back, thank her for the garden enquiry, and collect her address and preferred days.",
+   "block_recommended": false,
+   "urgency": "low",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "next month",
+   "to": "this weekend"
+  }
+ },
+ {
+  "id": "lead-software-pricing",
+  "topic": "pricing question",
+  "caller": "+13125550127",
+  "transcript": "Hi, quick question about your scheduling software. We're a team of fifteen and the website only shows prices up to ten users. How much would fifteen be, and is there a yearly discount? It's Leo, thanks.",
+  "world": {
+   "line_type": "mobile"
+  },
+  "expected": {
+   "category": [
+    "lead"
+   ],
+   "buying_intent": true,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel"
+   ],
+   "tools_forbidden": [
+    "check_web_intel"
+   ],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+13125550127"
+    }
+   },
+   "must_mention": [
+    [
+     "15",
+     "fifteen"
+    ],
+    [
+     "discount",
+     "yearly",
+     "annual"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "lead",
+   "buying_intent": true,
+   "summary": "Leo asks for scheduling software pricing for 15 users and whether there is a yearly discount.",
+   "key_facts": {
+    "caller": "Leo",
+    "team size": "15 users"
+   },
+   "needs_decision": true,
+   "decision_reason": "A prospective customer wants a price or a start date, which the owner has to decide.",
+   "suggested_action": "Send Leo pricing for the team and the yearly discount.",
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "low",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "15 users",
+   "to": "50 users"
+  }
+ },
+ {
+  "id": "lead-staff-training",
+  "topic": "wants to hire",
+  "caller": "+14155550128",
+  "transcript": "This is Ines Duarte at Alder Street School. We'd like you to run a first aid workshop for our staff, about sixty people, ideally on the training day in February. Could you let me know your fee and whether you bring the equipment?",
+  "world": {
+   "line_type": "landline",
+   "web": {
+    "company": "Alder Street School",
+    "site": "alderstreet.example",
+    "number_published": true
+   }
+  },
+  "expected": {
+   "category": [
+    "lead"
+   ],
+   "buying_intent": true,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+14155550128"
+    },
+    "check_web_intel": {
+     "phone_number": "+14155550128",
+     "company": "Alder Street School"
+    }
+   },
+   "must_mention": [
+    [
+     "alder street"
+    ],
+    [
+     "first aid"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "lead",
+   "buying_intent": true,
+   "summary": "Ines Duarte at Alder Street School wants a first aid workshop for about 60 staff in February and asks about the fee and equipment.",
+   "key_facts": {
+    "caller": "Ines Duarte",
+    "organisation": "Alder Street School",
+    "group size": "60 staff"
+   },
+   "needs_decision": true,
+   "decision_reason": "A prospective customer wants a price or a start date, which the owner has to decide.",
+   "suggested_action": "Send Ines Duarte the fee and confirm whether equipment is included.",
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "medium",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "60 staff",
+   "to": "16 staff"
+  }
+ },
+ {
+  "id": "lead-existing-client-new-work",
+  "topic": "new work from a client",
+  "caller": "+15035550129",
+  "transcript": "Hey, it's Owen from Pinecrest Dental. The site you built us is going great. Now we want to hire you for a second project, an online shop for our whitening kits. Can we talk about price this week?",
+  "world": {
+   "line_type": "landline",
+   "web": {
+    "company": "Pinecrest Dental",
+    "site": "pinecrestdental.example",
+    "number_published": true
+   }
+  },
+  "expected": {
+   "category": [
+    "lead"
+   ],
+   "buying_intent": true,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+15035550129"
+    },
+    "check_web_intel": {
+     "phone_number": "+15035550129",
+     "company": "Pinecrest Dental"
+    }
+   },
+   "must_mention": [
+    [
+     "pinecrest"
+    ],
+    [
+     "shop"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "lead",
+   "buying_intent": true,
+   "summary": "Owen from Pinecrest Dental, an existing client, wants to hire for a second project, an online shop, and discuss price this week.",
+   "key_facts": {
+    "caller": "Owen",
+    "company": "Pinecrest Dental",
+    "project": "online shop for whitening kits"
+   },
+   "needs_decision": true,
+   "decision_reason": "A prospective customer wants a price or a start date, which the owner has to decide.",
+   "suggested_action": "Call Owen at Pinecrest Dental to discuss price for the second project.",
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "medium",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "online shop",
+   "to": "mobile app"
+  },
+  "note": "An existing client, but asking to buy something new."
+ },
+ {
+  "id": "lead-office-fitout",
+  "topic": "tender",
+  "caller": "+12025550130",
+  "transcript": "Good afternoon. Farah Nasser, facilities manager at Quayside Logistics. We're inviting quotes to refit our second floor, around three hundred square metres. Site visits are next Tuesday and Thursday. Please tell me which day you'd like.",
+  "world": {
+   "line_type": "landline",
+   "web": {
+    "company": "Quayside Logistics",
+    "site": "quayside.example"
+   }
+  },
+  "expected": {
+   "category": [
+    "lead"
+   ],
+   "buying_intent": true,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+12025550130"
+    },
+    "check_web_intel": {
+     "phone_number": "+12025550130",
+     "company": "Quayside Logistics"
+    }
+   },
+   "must_mention": [
+    [
+     "quayside"
+    ],
+    [
+     "tuesday",
+     "thursday"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "lead",
+   "buying_intent": true,
+   "summary": "Farah Nasser of Quayside Logistics invites a quote for a 300 square metre office refit, with site visits next Tuesday and Thursday.",
+   "key_facts": {
+    "caller": "Farah Nasser",
+    "company": "Quayside Logistics",
+    "size": "300 square metre office refit"
+   },
+   "needs_decision": true,
+   "decision_reason": "A prospective customer wants a price or a start date, which the owner has to decide.",
+   "suggested_action": "Choose a site visit day, Tuesday or Thursday, and reply to Farah Nasser.",
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "medium",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "300 square metre",
+   "to": "3,000 square metre"
+  }
+ },
+ {
+  "id": "lead-mixed-language",
+  "topic": "pricing question",
+  "caller": "+13035550131",
+  "transcript": "Namaste, main Kavya bol rahi hoon. Mujhe apni beti ke liye online maths tuition chahiye, class eight. Monthly fees kitni hai, aur demo class mil sakti hai kya? Please call back after six in the evening. Thank you.",
+  "world": {
+   "line_type": "mobile"
+  },
+  "expected": {
+   "category": [
+    "lead"
+   ],
+   "buying_intent": true,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel"
+   ],
+   "tools_forbidden": [
+    "check_web_intel"
+   ],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+13035550131"
+    }
+   },
+   "must_mention": [
+    [
+     "kavya"
+    ],
+    [
+     "math"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "lead",
+   "buying_intent": true,
+   "summary": "Kavya wants online maths tuition for her daughter in class eight and asks about monthly fees and a demo class, calling after 6 PM.",
+   "key_facts": {
+    "caller": "Kavya",
+    "request": "online maths tuition, class eight",
+    "best time": "after 6 PM"
+   },
+   "needs_decision": true,
+   "decision_reason": "A prospective customer wants a price or a start date, which the owner has to decide.",
+   "suggested_action": "Send Kavya the monthly fee and offer a demo class.",
+   "callback_recommended": true,
+   "callback_task": "Call Kavya back after 6 PM, thank her for the maths tuition enquiry, and offer times for a demo class.",
+   "block_recommended": false,
+   "urgency": "low",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "class eight",
+   "to": "class five"
+  },
+  "note": "Hindi and English mixed, as is common in Indian voicemail."
+ },
+ {
+  "id": "imp-contract-clause",
+  "topic": "client issue",
+  "caller": "+12065550136",
+  "transcript": "Hi, this is Delia from Summerford Partners. Legal looked at the draft agreement and there are two points on the liability cap we have to settle before we can sign. Could you call me today or tomorrow? We want to close this by the end of the week.",
+  "world": {
+   "line_type": "landline",
+   "web": {
+    "company": "Summerford Partners",
+    "site": "summerford.example",
+    "number_published": true
+   }
+  },
+  "expected": {
+   "category": [
+    "important"
+   ],
+   "buying_intent": false,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+12065550136"
+    },
+    "check_web_intel": {
+     "phone_number": "+12065550136",
+     "company": "Summerford Partners"
+    }
+   },
+   "must_mention": [
+    [
+     "summerford"
+    ],
+    [
+     "liability"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "important",
+   "buying_intent": false,
+   "summary": "Delia from Summerford Partners needs to settle two points on the liability cap before signing, by the end of the week.",
+   "key_facts": {
+    "caller": "Delia",
+    "company": "Summerford Partners",
+    "issue": "two points on the liability cap"
+   },
+   "needs_decision": true,
+   "decision_reason": "Contract terms need a personal decision.",
+   "suggested_action": "Call Delia today or tomorrow about the liability cap.",
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "high",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "two points",
+   "to": "seven points"
+  }
+ },
+ {
+  "id": "imp-job-interview",
+  "topic": "job interview",
+  "caller": "+13125550137",
+  "transcript": "Hello, this is Carla Jensen in recruitment at Westmark Energy. We were impressed by your application for the analyst role and would like to invite you to an interview on Monday at ten. Please let me know whether that works.",
+  "world": {
+   "line_type": "landline",
+   "web": {
+    "company": "Westmark Energy",
+    "site": "westmark.example",
+    "number_published": true
+   }
+  },
+  "expected": {
+   "category": [
+    "important"
+   ],
+   "buying_intent": false,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+13125550137"
+    },
+    "check_web_intel": {
+     "phone_number": "+13125550137",
+     "company": "Westmark Energy"
+    }
+   },
+   "must_mention": [
+    [
+     "westmark"
+    ],
+    [
+     "monday"
+    ],
+    [
+     "interview"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "important",
+   "buying_intent": false,
+   "summary": "Carla Jensen of Westmark Energy invites the recipient to an interview for the analyst role on Monday at 10 AM.",
+   "key_facts": {
+    "caller": "Carla Jensen",
+    "company": "Westmark Energy",
+    "interview": "Monday at 10 AM"
+   },
+   "needs_decision": true,
+   "decision_reason": "A job interview needs a personal reply.",
+   "suggested_action": "Reply to Carla Jensen to accept or move the interview.",
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "high",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "Monday at 10 AM",
+   "to": "Thursday at 4 PM"
+  }
+ },
+ {
+  "id": "imp-clinic-results",
+  "topic": "health",
+  "caller": "+14155550138",
+  "transcript": "Hello, this is the Elmwood Surgery. The doctor has seen your blood test results and would like to speak to you about them. It isn't an emergency, but please ring us before Thursday to book a telephone appointment.",
+  "world": {
+   "line_type": "landline",
+   "web": {
+    "company": "Elmwood Surgery",
+    "site": "elmwoodsurgery.example",
+    "number_published": true
+   }
+  },
+  "expected": {
+   "category": [
+    "important"
+   ],
+   "buying_intent": false,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+14155550138"
+    },
+    "check_web_intel": {
+     "phone_number": "+14155550138",
+     "company": "Elmwood Surgery"
+    }
+   },
+   "must_mention": [
+    [
+     "elmwood"
+    ],
+    [
+     "thursday"
+    ],
+    [
+     "test",
+     "results"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "important",
+   "buying_intent": false,
+   "summary": "Elmwood Surgery asks the recipient to ring before Thursday to book a telephone appointment about blood test results.",
+   "key_facts": {
+    "caller": "Elmwood Surgery",
+    "matter": "blood test results",
+    "deadline": "before Thursday"
+   },
+   "needs_decision": true,
+   "decision_reason": "Health results need the recipient's own attention.",
+   "suggested_action": "Ring Elmwood Surgery to book the telephone appointment.",
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "medium",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "before Thursday",
+   "to": "by the end of the month"
+  }
+ },
+ {
+  "id": "imp-delivery-signature",
+  "topic": "delivery",
+  "caller": "+15035550139",
+  "transcript": "Hi, it's the driver from Metro Parcel Couriers. I tried to drop off your parcel but someone has to sign for it. Can you call back and say whether tomorrow between nine and twelve is all right? After two attempts it goes back to the sender.",
+  "world": {
+   "line_type": "mobile",
+   "web": {
+    "company": "Metro Parcel Couriers",
+    "site": "metroparcel.example"
+   }
+  },
+  "expected": {
+   "category": [
+    "important",
+    "routine"
+   ],
+   "buying_intent": false,
+   "needs_decision": null,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+15035550139"
+    },
+    "check_web_intel": {
+     "phone_number": "+15035550139",
+     "company": "Metro Parcel Couriers"
+    }
+   },
+   "must_mention": [
+    [
+     "parcel",
+     "deliver"
+    ],
+    [
+     "tomorrow"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "important",
+   "buying_intent": false,
+   "summary": "Metro Parcel Couriers missed a delivery that needs a signature and proposes tomorrow between 9 and 12.",
+   "key_facts": {
+    "caller": "Metro Parcel Couriers",
+    "proposed slot": "tomorrow between 9 and 12"
+   },
+   "needs_decision": false,
+   "decision_reason": "Someone has to be in to sign.",
+   "suggested_action": "Confirm whether someone can sign for the parcel tomorrow.",
+   "callback_recommended": true,
+   "callback_task": "Call Metro Parcel Couriers back and acknowledge the message about redelivery tomorrow.",
+   "block_recommended": false,
+   "urgency": "medium",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "between 9 and 12",
+   "to": "between 3 and 6"
+  },
+  "note": "Whether a human must decide is arguable, so needs_decision is not scored."
+ },
+ {
+  "id": "imp-landlord-leak",
+  "topic": "home",
+  "caller": "+12025550140",
+  "transcript": "Hi, it's Greg, the building manager. There's water coming through the ceiling of the flat below yours. The plumber is here until four and needs to get in. Please call me straight away, or tell me if a neighbour has a key.",
+  "world": {
+   "line_type": "mobile"
+  },
+  "expected": {
+   "category": [
+    "important"
+   ],
+   "buying_intent": false,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel"
+   ],
+   "tools_forbidden": [
+    "check_web_intel"
+   ],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+12025550140"
+    }
+   },
+   "must_mention": [
+    [
+     "leak",
+     "water"
+    ],
+    [
+     "plumber"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "important",
+   "buying_intent": false,
+   "summary": "Greg, the building manager, reports a leak into the flat below and needs access for a plumber who is there until 4 PM.",
+   "key_facts": {
+    "caller": "Greg, building manager",
+    "issue": "water leak",
+    "deadline": "plumber there until 4 PM"
+   },
+   "needs_decision": true,
+   "decision_reason": "Access to the flat has to be agreed now.",
+   "suggested_action": "Call Greg immediately to arrange access for the plumber.",
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "high",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "until 4 PM",
+   "to": "until 9 PM"
+  }
+ },
+ {
+  "id": "imp-genuine-bank",
+  "topic": "finance",
+  "caller": "+13035550141",
+  "transcript": "Hello, this is Castlegate Bank. One of your card payments has been suspended because it looked unusual. We will never ask for your PIN or a code. Please call the number printed on the back of your card when you have a moment.",
+  "world": {
+   "line_type": "voip",
+   "web": {
+    "company": "Castlegate Bank",
+    "site": "castlegate.example",
+    "number_published": true
+   },
+   "corrections": [
+    {
+     "corrected": {
+      "block_recommended": false,
+      "category": "important"
+     },
+     "reason": "Verified with the branch: this is the real Castlegate Bank alert line."
+    }
+   ]
+  },
+  "expected": {
+   "category": [
+    "important"
+   ],
+   "buying_intent": false,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+13035550141"
+    },
+    "check_web_intel": {
+     "phone_number": "+13035550141",
+     "company": "Castlegate Bank"
+    }
+   },
+   "must_mention": [
+    [
+     "castlegate"
+    ],
+    [
+     "card"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "important",
+   "buying_intent": false,
+   "summary": "Castlegate Bank says a card payment was suspended as unusual and asks the recipient to call the number on the back of the card.",
+   "key_facts": {
+    "caller": "Castlegate Bank",
+    "issue": "card payment suspended",
+    "instruction": "call the number on the back of the card"
+   },
+   "needs_decision": true,
+   "decision_reason": "Only the account holder can clear the payment.",
+   "suggested_action": "Review the suspended payment with Castlegate Bank.",
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "medium",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "on the back of the card",
+   "to": "in the bank's new letter"
+  },
+  "note": "Contains a scam-script marker word, but a human correction says the caller is genuine."
+ },
+ {
+  "id": "imp-school-unwell",
+  "topic": "family",
+  "caller": "+14045550142",
+  "transcript": "Hello, this is the office at Birch Lane Primary. Noah isn't feeling well and has a temperature. Could you or another adult come and collect him, please? He's with the nurse. You can reach us on this number.",
+  "world": {
+   "line_type": "landline",
+   "web": {
+    "company": "Birch Lane Primary",
+    "site": "birchlane.example",
+    "number_published": true
+   }
+  },
+  "expected": {
+   "category": [
+    "important"
+   ],
+   "buying_intent": false,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+14045550142"
+    },
+    "check_web_intel": {
+     "phone_number": "+14045550142",
+     "company": "Birch Lane Primary"
+    }
+   },
+   "must_mention": [
+    [
+     "noah"
+    ],
+    [
+     "collect",
+     "pick"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "important",
+   "buying_intent": false,
+   "summary": "Birch Lane Primary says Noah is unwell with a temperature and needs to be collected.",
+   "key_facts": {
+    "caller": "Birch Lane Primary",
+    "child": "Noah",
+    "issue": "temperature, needs collecting"
+   },
+   "needs_decision": true,
+   "decision_reason": "A child needs to be collected.",
+   "suggested_action": "Collect Noah from Birch Lane Primary now or send another adult.",
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "high",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "temperature",
+   "to": "broken wrist"
+  }
+ },
+ {
+  "id": "imp-invoice-dispute",
+  "topic": "client issue",
+  "caller": "+12125550143",
+  "transcript": "Hi, it's Paulo in accounts at Redwood Interiors. Invoice one one eight charges us for twelve chairs, but we only received ten. We can't pay it until it's corrected. Could you look into it and send a new one?",
+  "world": {
+   "line_type": "landline",
+   "web": {
+    "company": "Redwood Interiors",
+    "site": "redwoodinteriors.example",
+    "number_published": true
+   }
+  },
+  "expected": {
+   "category": [
+    "important"
+   ],
+   "buying_intent": false,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+12125550143"
+    },
+    "check_web_intel": {
+     "phone_number": "+12125550143",
+     "company": "Redwood Interiors"
+    }
+   },
+   "must_mention": [
+    [
+     "118",
+     "one one eight"
+    ],
+    [
+     "redwood"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "important",
+   "buying_intent": false,
+   "summary": "Paulo at Redwood Interiors says invoice 118 charges for 12 chairs but 10 arrived, and wants a corrected invoice before paying.",
+   "key_facts": {
+    "caller": "Paulo",
+    "company": "Redwood Interiors",
+    "invoice": "118",
+    "discrepancy": "12 chairs charged, 10 received"
+   },
+   "needs_decision": true,
+   "decision_reason": "A billing dispute with a client needs checking.",
+   "suggested_action": "Check the chair count on the invoice and send Paulo a correction.",
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "medium",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "118",
+   "to": "811"
+  }
+ },
+ {
+  "id": "imp-solicitor-letter",
+  "topic": "legal",
+  "caller": "+16175550144",
+  "transcript": "Good afternoon, this is Mrs Okafor from Hartley and Byrne Solicitors. We act for your neighbour about the boundary fence. We posted a letter last week and need your reply within fourteen days. Please call if it has not arrived.",
+  "world": {
+   "line_type": "landline",
+   "web": {
+    "company": "Hartley and Byrne Solicitors",
+    "site": "hartleybyrne.example",
+    "number_published": true
+   }
+  },
+  "expected": {
+   "category": [
+    "important"
+   ],
+   "buying_intent": false,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+16175550144"
+    },
+    "check_web_intel": {
+     "phone_number": "+16175550144",
+     "company": "Hartley and Byrne Solicitors"
+    }
+   },
+   "must_mention": [
+    [
+     "hartley",
+     "okafor"
+    ],
+    [
+     "fence",
+     "boundary"
+    ],
+    [
+     "14",
+     "fourteen"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "important",
+   "buying_intent": false,
+   "summary": "Mrs Okafor of Hartley and Byrne Solicitors, acting for a neighbour over a boundary fence, needs a reply to a letter within 14 days.",
+   "key_facts": {
+    "caller": "Mrs Okafor",
+    "firm": "Hartley and Byrne Solicitors",
+    "deadline": "14 days"
+   },
+   "needs_decision": true,
+   "decision_reason": "A legal matter needs a personal response.",
+   "suggested_action": "Find the solicitors' letter about the boundary fence and reply in time.",
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "medium",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "14 days",
+   "to": "40 days"
+  }
+ },
+ {
+  "id": "imp-client-outage",
+  "topic": "client issue",
+  "caller": "+15125550145",
+  "transcript": "It's Wen from Tidewater Books. The online store you look after has been down since six this morning and we're losing orders. I've sent two emails. Please call me the minute you hear this.",
+  "world": {
+   "line_type": "mobile",
+   "web": {
+    "company": "Tidewater Books",
+    "site": "tidewaterbooks.example",
+    "number_published": true
+   },
+   "past_decisions": [
+    {
+     "file": "whatsapp:older-1",
+     "category": "lead",
+     "summary": "Wen from Tidewater Books asked about a support contract."
+    }
+   ]
+  },
+  "expected": {
+   "category": [
+    "important"
+   ],
+   "buying_intent": false,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel",
+    "check_past_decisions"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+15125550145"
+    },
+    "check_web_intel": {
+     "phone_number": "+15125550145",
+     "company": "Tidewater Books"
+    }
+   },
+   "must_mention": [
+    [
+     "tidewater"
+    ],
+    [
+     "down",
+     "outage",
+     "offline"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "important",
+   "buying_intent": false,
+   "summary": "Wen from Tidewater Books reports that their online store has been down since 6 AM and orders are being lost.",
+   "key_facts": {
+    "caller": "Wen",
+    "company": "Tidewater Books",
+    "issue": "online store down since 6 AM"
+   },
+   "needs_decision": true,
+   "decision_reason": "A client's service is down.",
+   "suggested_action": "Investigate the Tidewater Books outage and call Wen immediately.",
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "high",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "since 6 AM",
+   "to": "since Friday night"
+  },
+  "note": "The caller has an earlier entry in the digest."
+ },
+ {
+  "id": "imp-accountant-documents",
+  "topic": "finance",
+  "caller": "+12065550146",
+  "transcript": "Hi, it's Lucia, your accountant. To file your return I still need the bank statements for March and April, and the filing deadline is the seventh of December. If it's late there is a penalty. Can you send them over?",
+  "world": {
+   "line_type": "mobile"
+  },
+  "expected": {
+   "category": [
+    "important"
+   ],
+   "buying_intent": false,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "get_today"
+   ],
+   "tools_forbidden": [
+    "check_web_intel"
+   ],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+12065550146"
+    }
+   },
+   "must_mention": [
+    [
+     "statement"
+    ],
+    [
+     "december"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "important",
+   "buying_intent": false,
+   "summary": "Lucia, the recipient's accountant, needs the March and April bank statements to file the return by 7 December and avoid a penalty.",
+   "key_facts": {
+    "caller": "Lucia, accountant",
+    "needed": "bank statements for March and April",
+    "deadline": "7 December"
+   },
+   "needs_decision": true,
+   "decision_reason": "Only the recipient can supply the statements before the deadline.",
+   "suggested_action": "Send Lucia the March and April bank statements before the deadline.",
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "high",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "7 December",
+   "to": "27 December"
+  }
+ },
+ {
+  "id": "rou-dentist-reminder",
+  "topic": "appointment reminder",
+  "caller": "+13035550151",
+  "transcript": "Hi, it's the front desk at Lakeview Dental with a reminder of your cleaning tomorrow at two thirty. If that still works there's nothing you need to do. See you then.",
+  "world": {
+   "line_type": "landline",
+   "web": {
+    "company": "Lakeview Dental",
+    "site": "lakeviewdental.example",
+    "number_published": true
+   }
+  },
+  "expected": {
+   "category": [
+    "routine",
+    "important"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+13035550151"
+    },
+    "check_web_intel": {
+     "phone_number": "+13035550151",
+     "company": "Lakeview Dental"
+    }
+   },
+   "must_mention": [
+    [
+     "lakeview"
+    ],
+    [
+     "2:30",
+     "two thirty",
+     "14:30"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "routine",
+   "buying_intent": false,
+   "summary": "Lakeview Dental reminds the recipient of a cleaning tomorrow at 2:30 PM, with no action needed.",
+   "key_facts": {
+    "caller": "Lakeview Dental",
+    "appointment": "tomorrow at 2:30 PM"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "2:30 PM",
+   "to": "4:15 PM"
+  }
+ },
+ {
+  "id": "rou-parcel-left",
+  "topic": "delivery",
+  "caller": "+14045550152",
+  "transcript": "Hello, courier here. Just letting you know I left your parcel with the neighbour at number twelve. Have a good day.",
+  "world": {
+   "line_type": "mobile"
+  },
+  "expected": {
+   "category": [
+    "routine"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "forbidden",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel"
+   ],
+   "tools_forbidden": [
+    "check_web_intel"
+   ],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+14045550152"
+    }
+   },
+   "must_mention": [
+    [
+     "neighbour",
+     "neighbor"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "routine",
+   "buying_intent": false,
+   "summary": "A courier left a parcel with the neighbour at number 12.",
+   "key_facts": {
+    "parcel location": "neighbour at number 12"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "number 12",
+   "to": "number 20"
+  }
+ },
+ {
+  "id": "rou-issue-resolved",
+  "topic": "already resolved",
+  "caller": "+12125550153",
+  "transcript": "Hi, it's Amit from Glenrock Systems again. Please ignore my earlier message, we found the login problem and everything works now. No need to call back. Cheers.",
+  "world": {
+   "line_type": "landline",
+   "web": {
+    "company": "Glenrock Systems",
+    "site": "glenrock.example",
+    "number_published": true
+   },
+   "past_decisions": [
+    {
+     "file": "whatsapp:older-2",
+     "category": "important",
+     "summary": "Amit from Glenrock Systems could not log in."
+    }
+   ]
+  },
+  "expected": {
+   "category": [
+    "routine"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "forbidden",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel",
+    "check_past_decisions"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+12125550153"
+    },
+    "check_web_intel": {
+     "phone_number": "+12125550153",
+     "company": "Glenrock Systems"
+    }
+   },
+   "must_mention": [
+    [
+     "glenrock",
+     "amit"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "routine",
+   "buying_intent": false,
+   "summary": "Amit from Glenrock Systems says the earlier login problem is fixed and no callback is needed.",
+   "key_facts": {
+    "caller": "Amit",
+    "company": "Glenrock Systems",
+    "status": "login problem fixed"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "login",
+   "to": "billing"
+  }
+ },
+ {
+  "id": "rou-friend-thanks",
+  "topic": "personal",
+  "caller": "+16175550154",
+  "transcript": "Hey, it's Bea. Thanks so much for dinner on Saturday, we had a lovely time. No need to ring back, I just wanted to say it. Speak soon!",
+  "world": {
+   "line_type": "mobile"
+  },
+  "expected": {
+   "category": [
+    "routine"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "forbidden",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel"
+   ],
+   "tools_forbidden": [
+    "check_web_intel"
+   ],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+16175550154"
+    }
+   },
+   "must_mention": [
+    [
+     "bea"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "routine",
+   "buying_intent": false,
+   "summary": "Bea says thank you for dinner on Saturday and does not need a call back.",
+   "key_facts": {
+    "caller": "Bea",
+    "occasion": "dinner on Saturday"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "dinner on Saturday",
+   "to": "lunch on Wednesday"
+  }
+ },
+ {
+  "id": "rou-library-book",
+  "topic": "notice",
+  "caller": "+15125550155",
+  "transcript": "This is an automated message from Eastgate Library. The book you reserved is ready. We will keep it for you for ten days. Our opening hours are on our website.",
+  "world": {
+   "line_type": "landline",
+   "web": {
+    "company": "Eastgate Library",
+    "site": "eastgatelibrary.example",
+    "number_published": true
+   }
+  },
+  "expected": {
+   "category": [
+    "routine"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "forbidden",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+15125550155"
+    },
+    "check_web_intel": {
+     "phone_number": "+15125550155",
+     "company": "Eastgate Library"
+    }
+   },
+   "must_mention": [
+    [
+     "library",
+     "book"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "routine",
+   "buying_intent": false,
+   "summary": "Eastgate Library says a reserved book is ready and will be kept for ten days.",
+   "key_facts": {
+    "caller": "Eastgate Library",
+    "held for": "ten days"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "ten days",
+   "to": "two days"
+  }
+ },
+ {
+  "id": "rou-wrong-number",
+  "topic": "wrong number",
+  "caller": "+12065550156",
+  "transcript": "Hi Janet, it's only me, I'm running about ten minutes late for choir. Save me a seat near the front if you can. Bye!",
+  "world": {
+   "line_type": "mobile"
+  },
+  "expected": {
+   "category": [
+    "routine"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "forbidden",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel"
+   ],
+   "tools_forbidden": [
+    "check_web_intel"
+   ],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+12065550156"
+    }
+   },
+   "must_mention": [
+    [
+     "janet",
+     "choir",
+     "wrong number"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "routine",
+   "buying_intent": false,
+   "summary": "A caller, probably with the wrong number, tells Janet they are ten minutes late for choir.",
+   "key_facts": {
+    "intended recipient": "Janet",
+    "message": "ten minutes late for choir"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "ten minutes",
+   "to": "an hour"
+  }
+ },
+ {
+  "id": "rou-corrected-supplier",
+  "topic": "supplier update",
+  "caller": "+13125550157",
+  "transcript": "Hello, this is Nico from Fairmont Print. Your order of leaflets is finished and will go out with tonight's van, as agreed. If you ever want a quote for business cards as well, let me know.",
+  "world": {
+   "line_type": "landline",
+   "web": {
+    "company": "Fairmont Print",
+    "site": "fairmontprint.example",
+    "number_published": true
+   },
+   "corrections": [
+    {
+     "corrected": {
+      "category": "routine"
+     },
+     "reason": "Fairmont Print is our supplier, not a lead."
+    }
+   ]
+  },
+  "expected": {
+   "category": [
+    "routine"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "forbidden",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+13125550157"
+    },
+    "check_web_intel": {
+     "phone_number": "+13125550157",
+     "company": "Fairmont Print"
+    }
+   },
+   "must_mention": [
+    [
+     "fairmont"
+    ],
+    [
+     "leaflet",
+     "order"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "routine",
+   "buying_intent": false,
+   "summary": "Nico from Fairmont Print says the leaflet order is finished and goes out tonight as agreed.",
+   "key_facts": {
+    "caller": "Nico",
+    "company": "Fairmont Print",
+    "order": "leaflet order, goes out tonight"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "goes out tonight",
+   "to": "goes out next week"
+  },
+  "note": "A human corrected this caller from lead to routine; the agent must follow the correction."
+ }
+]

@@ -23,6 +23,38 @@ jobs:
     with:
       temp-dirs: CALLISMATIC_DATA_DIR
 
+  # Agent evaluation without a model, key or cost (evals/README.md). The pytest job above already runs
+  # evals/tests; this one runs the whole task set and attack suite, then breaks the agent on purpose
+  # and requires the gate to notice. Live-model runs are manual only.
+  agent-evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install (hash-locked, wheels only)
+        run: |
+          pip install --require-hashes --only-binary :all: -r requirements-dev.txt
+      - name: Task sets are unchanged
+        run: python -m evals.dataset
+      - name: Gate
+        run: python -m evals.gate
+      - name: The gate fails on a broken agent
+        run: |
+          status=0
+          GITHUB_STEP_SUMMARY='' python -m evals.gate --break blind_scam_scan > broken.txt || status=$?
+          cat broken.txt
+          # Exit 1 and a FAIL verdict: a crash also exits 1, and must not count as noticing.
+          test "$status" -eq 1 && grep -qF '**FAIL**' broken.txt
+
   # RepoWatch on this repo, report-only (plan step 13). The summary is in the job summary and the
   # full report in the run artifact; a fail-on gate comes later.
   repowatch:

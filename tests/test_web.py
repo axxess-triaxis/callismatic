@@ -151,7 +151,7 @@ def test_triage_text_via_api(tmp_path, monkeypatch):
     fake_agent = MagicMock()
     fake_agent.invoke_async = AsyncMock(return_value=fake_response)
     fake_agent.return_value = fake_response
-    monkeypatch.setattr(web, "_get_agent", lambda: fake_agent)
+    monkeypatch.setattr(web, "build_agent", lambda: fake_agent)
 
     response = client.post(
         "/api/triage/text",
@@ -185,15 +185,15 @@ def test_whatsapp_webhook_fails_closed_without_app_secret(tmp_path, monkeypatch)
     # Without a secret there's no way to tell Meta from a forger, so nothing may be triaged.
     client = _client(tmp_path, monkeypatch)
     monkeypatch.delenv("WHATSAPP_APP_SECRET", raising=False)
-    get_agent = MagicMock()
-    monkeypatch.setattr(web, "_get_agent", get_agent)
+    build_agent = MagicMock()
+    monkeypatch.setattr(web, "build_agent", build_agent)
     triage = MagicMock()
     monkeypatch.setattr(web, "triage_text_message", triage)
 
     response = client.post("/webhook", json={"object": "whatsapp_business_account", "entry": []})
 
     assert response.status_code == 503
-    get_agent.assert_not_called()
+    build_agent.assert_not_called()
     triage.assert_not_called()
 
 
@@ -208,7 +208,7 @@ def test_signed_whatsapp_message_is_triaged_without_a_callback(tmp_path, monkeyp
 
     client = _client(tmp_path, monkeypatch)
     monkeypatch.setenv("WHATSAPP_APP_SECRET", "test-secret")
-    monkeypatch.setattr(web, "_get_agent", lambda: MagicMock())
+    monkeypatch.setattr(web, "build_agent", lambda: MagicMock())
     triage = MagicMock()
     monkeypatch.setattr(web, "triage_text_message", triage)
     payload = {

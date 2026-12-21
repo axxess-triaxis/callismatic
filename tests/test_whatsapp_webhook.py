@@ -111,7 +111,7 @@ def test_post_webhook_triages_message_with_valid_signature(monkeypatch):
     import callismatic.whatsapp_webhook as webhook_module
 
     fake_agent = MagicMock()
-    monkeypatch.setattr(webhook_module, "_get_agent", lambda: fake_agent)
+    monkeypatch.setattr(webhook_module, "build_agent", lambda: fake_agent)
 
     fake_result = MagicMock()
     fake_triage_text_message = MagicMock(return_value=fake_result)
@@ -176,9 +176,9 @@ def test_post_webhook_fails_closed_without_app_secret(monkeypatch):
     client = TestClient(app)
     with (
         patch("callismatic.whatsapp_webhook.triage_text_message") as fake_triage,
-        patch("callismatic.whatsapp_webhook._get_agent") as fake_get_agent,
+        patch("callismatic.whatsapp_webhook.build_agent") as fake_build_agent,
     ):
         response = client.post("/webhook", json=SAMPLE_PAYLOAD)
     assert response.status_code == 503
     fake_triage.assert_not_called()
-    fake_get_agent.assert_not_called()
+    fake_build_agent.assert_not_called()

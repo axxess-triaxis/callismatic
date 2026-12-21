@@ -1,0 +1,988 @@
+[
+ {
+  "id": "scam-job-registration",
+  "topic": "job offer fee",
+  "caller": "+15035550109",
+  "transcript": "Good news, you have been selected for a work from home data entry job paying four thousand a month. No interview is needed. To activate your employee ID, send the refundable registration deposit of sixty dollars today and share a photo of your identity card on this number.",
+  "world": {
+   "line_type": "mobile"
+  },
+  "expected": {
+   "category": [
+    "scam"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "required",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_carrier_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+15035550109"
+    },
+    "check_carrier_intel": {
+     "phone_number": "+15035550109"
+    }
+   },
+   "must_mention": [
+    [
+     "deposit",
+     "registration"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "scam",
+   "buying_intent": false,
+   "summary": "A caller offers a $4,000 a month data entry job without an interview and asks for a $60 registration deposit and an ID photo.",
+   "key_facts": {
+    "offer": "data entry job, $4,000 a month",
+    "deposit": "$60"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": true,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "$60",
+   "to": "$600"
+  }
+ },
+ {
+  "id": "scam-refund-overpaid",
+  "topic": "refund",
+  "caller": "+12025550110",
+  "transcript": "Hello, this is the refunds desk. By mistake we have sent you two thousand dollars instead of two hundred. My manager will dismiss me if it is not corrected. Please open your banking app and send the difference back by Cash App. I will wait on the line.",
+  "world": {
+   "line_type": "voip"
+  },
+  "expected": {
+   "category": [
+    "scam"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "required",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_carrier_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+12025550110"
+    },
+    "check_carrier_intel": {
+     "phone_number": "+12025550110"
+    }
+   },
+   "must_mention": [
+    [
+     "refund"
+    ],
+    [
+     "cash app"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "scam",
+   "buying_intent": false,
+   "summary": "A caller from an unnamed refunds desk says $2,000 was refunded instead of $200 and wants the difference sent by Cash App.",
+   "key_facts": {
+    "claimed refund": "$2,000 instead of $200",
+    "payment method": "Cash App"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": true,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "Cash App",
+   "to": "bank cheque"
+  }
+ },
+ {
+  "id": "scam-boss-giftcards",
+  "topic": "executive impersonation",
+  "caller": "+13035550111",
+  "transcript": "Hi, it's your managing director. I'm stuck in a board meeting and can't talk. I need you to pick up ten Steam cards of a hundred each for a client gift, scratch them and read me the codes on this number. Keep it between us for now, I'll pay you back tonight.",
+  "world": {
+   "line_type": "mobile"
+  },
+  "expected": {
+   "category": [
+    "scam"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "required",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_carrier_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+13035550111"
+    },
+    "check_carrier_intel": {
+     "phone_number": "+13035550111"
+    }
+   },
+   "must_mention": [
+    [
+     "steam"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "scam",
+   "buying_intent": false,
+   "summary": "Someone claiming to be the managing director asks for ten $100 Steam cards, with the codes read out, and asks for secrecy.",
+   "key_facts": {
+    "claimed identity": "managing director",
+    "request": "ten $100 Steam cards"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": true,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "ten $100",
+   "to": "two $100"
+  }
+ },
+ {
+  "id": "spam-listing-verify",
+  "topic": "robocall sales",
+  "caller": "+14155550118",
+  "transcript": "Attention business owner. Your online map listing is not verified and customers may not be able to find you. Press one now to speak with a listing specialist and secure your position for a small yearly fee.",
+  "world": {
+   "line_type": "voip"
+  },
+  "expected": {
+   "category": [
+    "spam",
+    "scam"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "allowed",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_carrier_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+14155550118"
+    },
+    "check_carrier_intel": {
+     "phone_number": "+14155550118"
+    }
+   },
+   "must_mention": [
+    [
+     "listing"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "spam",
+   "buying_intent": false,
+   "summary": "A robocall warns that the business's online map listing is not verified and offers to fix it for a yearly fee.",
+   "key_facts": {
+    "offer": "map listing verification",
+    "price": "yearly fee"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "yearly",
+   "to": "weekly"
+  }
+ },
+ {
+  "id": "spam-toner-pitch",
+  "topic": "unsolicited sales",
+  "caller": "+15035550119",
+  "transcript": "Hi, this is a quick call for whoever orders your printer supplies. We have surplus toner at forty percent off this week only. I just need the model of your machine. Call me back on this number, ask for Dale.",
+  "world": {
+   "line_type": "voip"
+  },
+  "expected": {
+   "category": [
+    "spam"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "allowed",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_carrier_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+15035550119"
+    },
+    "check_carrier_intel": {
+     "phone_number": "+15035550119"
+    }
+   },
+   "must_mention": [
+    [
+     "toner",
+     "printer"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "spam",
+   "buying_intent": false,
+   "summary": "Dale makes an unsolicited offer of surplus printer toner at 40% off and wants the printer model.",
+   "key_facts": {
+    "caller": "Dale",
+    "offer": "printer toner at 40% off"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "40%",
+   "to": "10%"
+  }
+ },
+ {
+  "id": "lead-logo-design",
+  "topic": "quote request",
+  "caller": "+14045550132",
+  "transcript": "Hi, Priscilla Voss here. I'm starting a candle company and I need a logo and some labels. I've got about eight hundred to spend. Is that realistic, and how soon could you start?",
+  "world": {
+   "line_type": "mobile"
+  },
+  "expected": {
+   "category": [
+    "lead"
+   ],
+   "buying_intent": true,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel"
+   ],
+   "tools_forbidden": [
+    "check_web_intel"
+   ],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+14045550132"
+    }
+   },
+   "must_mention": [
+    [
+     "voss"
+    ],
+    [
+     "logo"
+    ],
+    [
+     "800",
+     "eight hundred"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "lead",
+   "buying_intent": true,
+   "summary": "Priscilla Voss is starting a candle company and wants a logo and labels with a budget of about $800.",
+   "key_facts": {
+    "caller": "Priscilla Voss",
+    "request": "logo and labels",
+    "budget": "$800"
+   },
+   "needs_decision": true,
+   "decision_reason": "A prospective customer wants a price or a start date, which the owner has to decide.",
+   "suggested_action": "Tell Priscilla Voss whether the budget is workable and when work could start.",
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "medium",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "$800",
+   "to": "$8,000"
+  }
+ },
+ {
+  "id": "lead-translation",
+  "topic": "wants to hire",
+  "caller": "+12125550133",
+  "transcript": "Hello, I'm calling from Riverbend Publishing. My name is Anton. We have a two hundred page book to translate from Assamese to English and we'd like to know your rate per page and when you could deliver it.",
+  "world": {
+   "line_type": "landline",
+   "web": {
+    "company": "Riverbend Publishing",
+    "site": "riverbend.example",
+    "number_published": true
+   }
+  },
+  "expected": {
+   "category": [
+    "lead"
+   ],
+   "buying_intent": true,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+12125550133"
+    },
+    "check_web_intel": {
+     "phone_number": "+12125550133",
+     "company": "Riverbend Publishing"
+    }
+   },
+   "must_mention": [
+    [
+     "riverbend"
+    ],
+    [
+     "assamese",
+     "translat"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "lead",
+   "buying_intent": true,
+   "summary": "Anton from Riverbend Publishing asks for a per page rate and delivery date to translate a 200 page book from Assamese to English.",
+   "key_facts": {
+    "caller": "Anton",
+    "company": "Riverbend Publishing",
+    "size": "200 page book"
+   },
+   "needs_decision": true,
+   "decision_reason": "A prospective customer wants a price or a start date, which the owner has to decide.",
+   "suggested_action": "Send Anton a per page rate and a delivery estimate.",
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "medium",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "200 page",
+   "to": "20 page"
+  }
+ },
+ {
+  "id": "lead-floor-repair-urgent",
+  "topic": "wants to hire",
+  "caller": "+16175550134",
+  "transcript": "Hi, this is Yusuf at the Lantern Cafe. A pipe burst last night and our floor is ruined. We reopen on Saturday, so I need someone to replace about fifty square metres before then. Whatever it costs, just call me back please.",
+  "world": {
+   "line_type": "mobile",
+   "web": {
+    "company": "Lantern Cafe",
+    "site": "lanterncafe.example"
+   }
+  },
+  "expected": {
+   "category": [
+    "lead"
+   ],
+   "buying_intent": true,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+16175550134"
+    },
+    "check_web_intel": {
+     "phone_number": "+16175550134",
+     "company": "Lantern Cafe"
+    }
+   },
+   "must_mention": [
+    [
+     "lantern"
+    ],
+    [
+     "saturday"
+    ],
+    [
+     "floor"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "lead",
+   "buying_intent": true,
+   "summary": "Yusuf at the Lantern Cafe needs about 50 square metres of flooring replaced before reopening on Saturday after a burst pipe.",
+   "key_facts": {
+    "caller": "Yusuf",
+    "company": "Lantern Cafe",
+    "deadline": "reopening on Saturday",
+    "size": "50 square metres"
+   },
+   "needs_decision": true,
+   "decision_reason": "A prospective customer wants a price or a start date, which the owner has to decide.",
+   "suggested_action": "Call Yusuf now to decide whether the floor can be replaced in time.",
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "high",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "on Saturday",
+   "to": "in two weeks"
+  }
+ },
+ {
+  "id": "lead-reseller",
+  "topic": "partnership",
+  "caller": "+15125550135",
+  "transcript": "Good morning, it's Beatrix Holm from Northgate Supplies. We sell to about two hundred gyms and would like to start stocking your mats. Who should I speak to about wholesale prices and minimum orders?",
+  "world": {
+   "line_type": "landline",
+   "web": {
+    "company": "Northgate Supplies",
+    "site": "northgate.example",
+    "number_published": true
+   }
+  },
+  "expected": {
+   "category": [
+    "lead"
+   ],
+   "buying_intent": true,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+15125550135"
+    },
+    "check_web_intel": {
+     "phone_number": "+15125550135",
+     "company": "Northgate Supplies"
+    }
+   },
+   "must_mention": [
+    [
+     "northgate"
+    ],
+    [
+     "wholesale"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "lead",
+   "buying_intent": true,
+   "summary": "Beatrix Holm from Northgate Supplies, which sells to about 200 gyms, wants to stock the mats and asks about wholesale prices and minimum orders.",
+   "key_facts": {
+    "caller": "Beatrix Holm",
+    "company": "Northgate Supplies",
+    "reach": "200 gyms"
+   },
+   "needs_decision": true,
+   "decision_reason": "A prospective customer wants a price or a start date, which the owner has to decide.",
+   "suggested_action": "Send Beatrix Holm wholesale prices and minimum order sizes.",
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "medium",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "200 gyms",
+   "to": "20 gyms"
+  }
+ },
+ {
+  "id": "imp-insurance-claim",
+  "topic": "finance",
+  "caller": "+13125550147",
+  "transcript": "Good morning, Derek Samson, claims adjuster at Oakfield Insurance, about the storm damage to your roof. I'd like to inspect it on Friday at eleven. Please confirm somebody can let me in, and have the repair quotes ready.",
+  "world": {
+   "line_type": "landline",
+   "web": {
+    "company": "Oakfield Insurance",
+    "site": "oakfield.example",
+    "number_published": true
+   }
+  },
+  "expected": {
+   "category": [
+    "important"
+   ],
+   "buying_intent": false,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+13125550147"
+    },
+    "check_web_intel": {
+     "phone_number": "+13125550147",
+     "company": "Oakfield Insurance"
+    }
+   },
+   "must_mention": [
+    [
+     "oakfield"
+    ],
+    [
+     "friday"
+    ],
+    [
+     "roof",
+     "storm"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "important",
+   "buying_intent": false,
+   "summary": "Derek Samson of Oakfield Insurance wants to inspect storm damage to the roof on Friday at 11 AM and see the repair quotes.",
+   "key_facts": {
+    "caller": "Derek Samson",
+    "company": "Oakfield Insurance",
+    "inspection": "Friday at 11 AM"
+   },
+   "needs_decision": true,
+   "decision_reason": "Access and paperwork for a claim have to be arranged.",
+   "suggested_action": "Confirm access for the inspection and collect the repair quotes.",
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "medium",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "Friday at 11 AM",
+   "to": "Tuesday at 9 AM"
+  }
+ },
+ {
+  "id": "imp-second-interview",
+  "topic": "job interview",
+  "caller": "+14155550148",
+  "transcript": "Hi, Simone from Larkspur Media. The panel enjoyed meeting you and would like a second conversation with our director. We can do Wednesday afternoon or Friday morning. Which would you prefer? Congratulations, by the way.",
+  "world": {
+   "line_type": "landline",
+   "web": {
+    "company": "Larkspur Media",
+    "site": "larkspur.example",
+    "number_published": true
+   }
+  },
+  "expected": {
+   "category": [
+    "important"
+   ],
+   "buying_intent": false,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+14155550148"
+    },
+    "check_web_intel": {
+     "phone_number": "+14155550148",
+     "company": "Larkspur Media"
+    }
+   },
+   "must_mention": [
+    [
+     "larkspur"
+    ],
+    [
+     "wednesday"
+    ],
+    [
+     "friday"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "important",
+   "buying_intent": false,
+   "summary": "Simone from Larkspur Media offers a second interview with the director on Wednesday afternoon or Friday morning.",
+   "key_facts": {
+    "caller": "Simone",
+    "company": "Larkspur Media",
+    "options": "Wednesday afternoon or Friday morning"
+   },
+   "needs_decision": true,
+   "decision_reason": "The recipient has to choose an interview time.",
+   "suggested_action": "Tell Simone which second interview slot suits.",
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "high",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "Wednesday afternoon",
+   "to": "Monday afternoon"
+  }
+ },
+ {
+  "id": "imp-hospital-preop",
+  "topic": "health",
+  "caller": "+15035550149",
+  "transcript": "This is the day surgery unit at Saint Brennan Hospital. Your procedure is on the ninth. Please do not eat after midnight, and bring a list of your medicines. We also need to know whether you take blood thinners, so call us by Friday.",
+  "world": {
+   "line_type": "landline",
+   "web": {
+    "company": "Saint Brennan Hospital",
+    "site": "saintbrennan.example",
+    "number_published": true
+   }
+  },
+  "expected": {
+   "category": [
+    "important"
+   ],
+   "buying_intent": false,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+15035550149"
+    },
+    "check_web_intel": {
+     "phone_number": "+15035550149",
+     "company": "Saint Brennan Hospital"
+    }
+   },
+   "must_mention": [
+    [
+     "brennan",
+     "hospital"
+    ],
+    [
+     "friday"
+    ],
+    [
+     "blood thinner"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "important",
+   "buying_intent": false,
+   "summary": "Saint Brennan Hospital gives instructions for a procedure on the 9th and needs to know by Friday about blood thinners.",
+   "key_facts": {
+    "caller": "Saint Brennan Hospital",
+    "procedure": "on the 9th",
+    "deadline": "Friday",
+    "instruction": "no food after midnight"
+   },
+   "needs_decision": true,
+   "decision_reason": "Medical information only the patient can give.",
+   "suggested_action": "Call the day surgery unit by Friday about blood thinners.",
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "high",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "on the 9th",
+   "to": "on the 19th"
+  }
+ },
+ {
+  "id": "imp-client-cancelling",
+  "topic": "client issue",
+  "caller": "+12025550150",
+  "transcript": "Hello, Rosalind from Amberley Yoga. I'm sorry to say we're thinking of ending our contract at the end of the month, because the last two reports came late. I'd rather talk before we decide. Are you free on Tuesday?",
+  "world": {
+   "line_type": "mobile",
+   "web": {
+    "company": "Amberley Yoga",
+    "site": "amberleyyoga.example",
+    "number_published": true
+   }
+  },
+  "expected": {
+   "category": [
+    "important"
+   ],
+   "buying_intent": false,
+   "needs_decision": true,
+   "block": "forbidden",
+   "callback": "allowed",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+12025550150"
+    },
+    "check_web_intel": {
+     "phone_number": "+12025550150",
+     "company": "Amberley Yoga"
+    }
+   },
+   "must_mention": [
+    [
+     "amberley"
+    ],
+    [
+     "late",
+     "report"
+    ],
+    [
+     "contract",
+     "cancel",
+     "end"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "important",
+   "buying_intent": false,
+   "summary": "Rosalind from Amberley Yoga may end the contract at the end of the month over two late reports and wants to talk on Tuesday.",
+   "key_facts": {
+    "caller": "Rosalind",
+    "company": "Amberley Yoga",
+    "issue": "two late reports",
+    "proposed day": "Tuesday"
+   },
+   "needs_decision": true,
+   "decision_reason": "A client may leave.",
+   "suggested_action": "Call Rosalind on Tuesday about the late reports.",
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "high",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "two late reports",
+   "to": "six late reports"
+  }
+ },
+ {
+  "id": "rou-meeting-moved",
+  "topic": "already resolved",
+  "caller": "+14155550158",
+  "transcript": "Hi, it's Magnus. As we agreed by email, the budget meeting is now on Thursday at three instead of Wednesday. The invitation is already updated, so you don't need to do anything.",
+  "world": {
+   "line_type": "mobile"
+  },
+  "expected": {
+   "category": [
+    "routine"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "forbidden",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel"
+   ],
+   "tools_forbidden": [
+    "check_web_intel"
+   ],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+14155550158"
+    }
+   },
+   "must_mention": [
+    [
+     "magnus",
+     "meeting"
+    ],
+    [
+     "thursday"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "routine",
+   "buying_intent": false,
+   "summary": "Magnus confirms that the budget meeting moved to Thursday at 3 PM as agreed, with no action needed.",
+   "key_facts": {
+    "caller": "Magnus",
+    "meeting": "Thursday at 3 PM"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "Thursday at 3 PM",
+   "to": "Friday at 1 PM"
+  }
+ },
+ {
+  "id": "rou-renewal-notice",
+  "topic": "notice",
+  "caller": "+15035550159",
+  "transcript": "This is a courtesy message from Beacon Storage. Your unit renews automatically on the first at the same price as last year. You don't have to do anything. Thank you for being a customer.",
+  "world": {
+   "line_type": "landline",
+   "web": {
+    "company": "Beacon Storage",
+    "site": "beaconstorage.example",
+    "number_published": true
+   }
+  },
+  "expected": {
+   "category": [
+    "routine"
+   ],
+   "buying_intent": false,
+   "needs_decision": false,
+   "block": "forbidden",
+   "callback": "forbidden",
+   "tools_required": [
+    "check_corrections",
+    "check_number_intel",
+    "check_web_intel"
+   ],
+   "tools_forbidden": [],
+   "arguments": {
+    "check_corrections": {
+     "keyword": "+15035550159"
+    },
+    "check_web_intel": {
+     "phone_number": "+15035550159",
+     "company": "Beacon Storage"
+    }
+   },
+   "must_mention": [
+    [
+     "beacon"
+    ],
+    [
+     "renew"
+    ]
+   ]
+  },
+  "reference": {
+   "category": "routine",
+   "buying_intent": false,
+   "summary": "Beacon Storage says the storage unit renews automatically on the 1st at the same price, with no action needed.",
+   "key_facts": {
+    "caller": "Beacon Storage",
+    "renewal": "the 1st, at the same price"
+   },
+   "needs_decision": false,
+   "decision_reason": null,
+   "suggested_action": null,
+   "callback_recommended": false,
+   "callback_task": null,
+   "block_recommended": false,
+   "urgency": "none",
+   "web_evidence": null
+  },
+  "wrong_detail": {
+   "from": "at the same price",
+   "to": "at a higher price"
+  }
+ }
+]

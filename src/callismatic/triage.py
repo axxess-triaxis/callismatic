@@ -62,12 +62,14 @@ def caller_number_from_filename(path: Path) -> str:
     return match.group(1) if match else "unknown"
 
 
-def triage_inbox(agent: Agent, inbox_dir: Path, *, place_callbacks: bool = True) -> list[TriageResult]:
+def triage_inbox(inbox_dir: Path, *, place_callbacks: bool = True) -> list[TriageResult]:
+    """Triages every voicemail in inbox_dir one at a time, each with its own agent: a reused
+    agent would carry one caller's words into the decision on the next caller."""
     results = []
     for path in sorted(inbox_dir.iterdir()):
         if path.suffix.lower() not in SUPPORTED_SUFFIXES:
             continue
-        results.append(_triage_one(agent, path, place_callbacks=place_callbacks))
+        results.append(_triage_one(path, place_callbacks=place_callbacks))
     return results
 
 
@@ -99,7 +101,7 @@ def triage_text_message(
     )
 
 
-def _triage_one(agent: Agent, path: Path, *, place_callbacks: bool) -> TriageResult:
+def _triage_one(path: Path, *, place_callbacks: bool) -> TriageResult:
     caller_number = caller_number_from_filename(path)
     try:
         transcript = transcribe_voicemail(path)
@@ -108,7 +110,7 @@ def _triage_one(agent: Agent, path: Path, *, place_callbacks: bool) -> TriageRes
 
     try:
         return _decide_and_act(
-            agent,
+            build_agent(),
             source_name=path.name,
             caller_number=caller_number,
             transcript=transcript,

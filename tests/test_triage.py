@@ -284,8 +284,9 @@ def test_triage_inbox_keeps_other_results_when_one_agent_call_fails(tmp_path, mo
     ok = MagicMock()
     ok.structured_output = CallTriage(category="routine", summary="ok", needs_decision=False)
     fake_agent = MagicMock(side_effect=[RuntimeError("Bedrock down"), ok])
+    monkeypatch.setattr("callismatic.triage.build_agent", lambda: fake_agent)
 
-    results = triage_inbox(fake_agent, inbox, place_callbacks=False)
+    results = triage_inbox(inbox, place_callbacks=False)
 
     assert [r.error for r in results] == ["RuntimeError: Bedrock down", None]
     assert results[1].triage.category == "routine"
